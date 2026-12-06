@@ -843,6 +843,53 @@
     font-size:11px;font-weight:650;color:var(--muted);letter-spacing:-.01em;
   }
   .foot .unlock.on{color:var(--accent-ink);border-color:rgba(123,91,181,.45);background:var(--soft)}
+  .foot .stats{
+    display:inline-block;margin-top:8px;padding:7px 12px;border-radius:14px;
+    background:var(--soft);color:var(--accent-ink);
+    font-size:10.5px;line-height:1.7;font-weight:650;letter-spacing:-.01em;
+    word-break:keep-all;
+  }
+
+  /* ---------- 오늘의 냥이 소개 ---------- */
+  .nyang-intro{padding-bottom:clamp(4px,1.6vw,12px)}
+  .nyang-card{
+    display:flex;align-items:center;gap:clamp(12px,3.4vw,18px);
+    padding:clamp(13px,3.2vw,18px) clamp(14px,3.6vw,22px);
+    border-radius:var(--r-lg);border:1px solid var(--line);
+    background:
+      radial-gradient(130% 140% at 0% 0%, rgba(243,200,160,.30), transparent 62%),
+      var(--card);
+    box-shadow:var(--shadow-sm);
+  }
+  .nyang-card .avatar{
+    width:clamp(58px,15vw,78px);height:clamp(58px,15vw,78px);flex:0 0 auto;
+    border-radius:50%;object-fit:cover;display:block;
+    border:2px solid var(--line);background:var(--cream);
+    box-shadow:0 10px 22px rgba(46,36,76,.14);
+  }
+  .nyang-card .body{min-width:0}
+  .nyang-card .n-kicker{
+    font-size:10.5px;font-weight:800;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--accent-ink);
+  }
+  .nyang-card h2{
+    margin-top:3px;font-family:var(--f-display);
+    font-size:clamp(17px,4.2vw,21px);font-weight:600;
+    line-height:1.35;letter-spacing:-.03em;word-break:keep-all;
+  }
+  .nyang-card h2 span{
+    display:inline-block;margin-left:4px;
+    font-family:var(--f-read);font-size:11.5px;font-weight:700;
+    color:var(--muted);letter-spacing:-.01em;
+  }
+  .nyang-card p{
+    margin-top:5px;max-width:62ch;font-size:clamp(12.5px,3.2vw,13.5px);line-height:1.65;
+    color:var(--muted);letter-spacing:-.012em;word-break:keep-all;
+  }
+  .nyang-card .playful{display:block;margin-top:4px;font-size:10.5px;opacity:.85}
+  @media (prefers-color-scheme: dark){
+    .nyang-card{background:radial-gradient(130% 140% at 0% 0%, rgba(177,133,107,.26), transparent 62%), var(--card)}
+  }
 
   [hidden]{display:none !important}
 
@@ -912,6 +959,19 @@
 
       <span class="float f1"><i></i>3분이면 충분해요</span>
       <span class="float f2"><i></i>오늘의 질문을 골라보세요</span>
+    </div>
+  </section>
+
+  <!-- ============ 오늘의 냥이 소개 ============ -->
+  <section class="wrap nyang-intro" aria-labelledby="nyang-intro-title">
+    <div class="nyang-card">
+      <img class="avatar" src="cat-avatar.png" alt="포근냥이 — 오늘의 냥모먼트 고양이" width="78" height="78" loading="lazy" decoding="async">
+      <div class="body">
+        <p class="n-kicker">오늘의 냥이 소개</p>
+        <h2 id="nyang-intro-title">포근냥이 <span>오늘의 냥모먼트</span></h2>
+        <p>냥이가 고른 오늘의 카드를 확인해보세요. 귀여운 냥모먼트를 보고, 오늘 내 마음도 한 장 정리해보세요.</p>
+        <span class="playful">🐾 냥이의 카드 선택은 재미로 보는 콘텐츠예요.</span>
+      </div>
     </div>
   </section>
 
@@ -1046,6 +1106,7 @@
     <p class="brand">오늘의 냥모먼트 · <span>마음정리 타로</span></p>
     <p class="tiny">타로는 재미와 마음 정리를 위한 리딩이에요. 중요한 결정은 언제나 스스로의 판단으로.</p>
     <p><button class="unlock" id="unlock-toggle" type="button">🔓 미리보기(테스트용 잠금 해제)</button></p>
+    <p class="stats" id="stats-summary" hidden aria-live="polite"></p>
   </div>
 </footer>
 
@@ -1397,6 +1458,59 @@ const TAROT = [
     }
   };
 
+  /* ---------- 측정 이벤트: localStorage 저장 + (설정 시) GA4 ---------- */
+  const STAT_LABELS = {
+    page_view: '방문',
+    card_drawn: '카드',
+    result_shared: '공유',
+    deep_reading_clicked: '심화클릭',
+    payment_modal_opened: '신청창',
+    application_submitted: '신청완료'
+  };
+
+  const stats = (function(){
+    function dayKey(){
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function read(name){
+      let v = null;
+      try { v = JSON.parse(store.get('stats.' + name) || 'null'); } catch(e){ v = null; }
+      if (!v || typeof v !== 'object') v = { total: 0, day: dayKey(), today: 0 };
+      if (v.day !== dayKey()){ v.day = dayKey(); v.today = 0; }
+      if (typeof v.total !== 'number' || !isFinite(v.total)) v.total = 0;
+      if (typeof v.today !== 'number' || !isFinite(v.today)) v.today = 0;
+      return v;
+    }
+    function track(name, params){
+      const v = read(name);
+      v.total += 1;
+      v.today += 1;
+      store.set('stats.' + name, JSON.stringify(v));
+      if (CONFIG.GA_MEASUREMENT_ID && typeof window.gtag === 'function'){
+        try { window.gtag('event', name, params || {}); } catch(e){}
+      }
+      renderStats();
+    }
+    return { track: track, read: read };
+  })();
+
+  /* 푸터 테스트/미리보기 영역의 아주 작은 집계 (잠금 해제했을 때만) */
+  function renderStats(){
+    const el = $('#stats-summary');
+    if (!el) return;
+    if (!deep.unlocked){ el.hidden = true; el.textContent = ''; return; }
+    const today = [];
+    const total = [];
+    Object.keys(STAT_LABELS).forEach(function(k){
+      const v = stats.read(k);
+      today.push(STAT_LABELS[k] + ' ' + v.today);
+      total.push(v.total);
+    });
+    el.hidden = false;
+    el.innerHTML = '📊 오늘 — ' + today.join(' · ') + '<br>누적 — ' + total.join(' · ');
+  }
+
   /* ---------- 공통 조각 ---------- */
   const PAW = '<svg class="paw" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="7" cy="9" r="2.1"/><circle cx="12" cy="7.4" r="2.1"/><circle cx="17" cy="9" r="2.1"/><path d="M12 12.4c2.7 0 4.9 1.9 4.9 4 0 1.7-1.8 2.7-4.9 2.7s-4.9-1-4.9-2.7c0-2.1 2.2-4 4.9-4Z"/></svg>';
 
@@ -1522,6 +1636,7 @@ const TAROT = [
     state.picked = i;
     const card = state.spread[i];
     state.reading = { card: card, topic: state.topic, at: Date.now() };
+    stats.track('card_drawn', { topic: state.topic, card: card.en, source: state.src || 'direct' });
 
     $$('.tcard', spreadEl).forEach(function(el, idx){
       if (idx === i){
@@ -1558,6 +1673,7 @@ const TAROT = [
         bridgeHTML(card, t) +
         '<div class="r-actions">' +
           '<button class="btn btn-primary btn-sm" id="save-one" type="button">💾 내 기록에 저장</button>' +
+          '<button class="btn btn-soft btn-sm" id="share-one" type="button">📤 결과 공유하기</button>' +
           '<button class="btn btn-ghost btn-sm" id="copy-one" type="button">결과 복사하기</button>' +
           '<button class="btn btn-ghost btn-sm" id="again-one" type="button">다른 카드 뽑기</button>' +
         '</div>' +
@@ -1590,6 +1706,11 @@ const TAROT = [
       copyText(onePlain(card, t, r.at));
     });
 
+    const shareBtn = $('#share-one');
+    if (shareBtn) shareBtn.addEventListener('click', function(){
+      shareReading(card, t);
+    });
+
     $('#again-one').addEventListener('click', function(){
       resetOneReading();
       const top = $('#nyang');
@@ -1604,6 +1725,49 @@ const TAROT = [
       card[t.id] + '\n\n' +
       '🐱 냥이의 한마디: ' + card.cat + '\n' +
       '— 마음정리 타로';
+  }
+
+  /* ---------- 결과 공유 ---------- */
+  function shareUrl(){
+    const base = CONFIG.SITE_URL || window.location.href;
+    try {
+      const u = new URL(base);
+      u.searchParams.set('source', 'share');
+      u.hash = '';
+      return u.toString();
+    } catch(e){ return base; }
+  }
+
+  function shareReading(card, t){
+    const title = '오늘의 냥타로 · ' + card.ko;
+    const text = '🔮 오늘의 냥타로 — ' + card.ko + ' (' + card.en + ') · ' + card.kw + '\n' +
+      t.label + ' 주제로 뽑은 오늘의 한 장이에요. 냥이와 함께 마음 한 장 정리해보세요 🐾';
+    const url = shareUrl();
+    const payload = url ? { title: title, text: text, url: url } : { title: title, text: text };
+
+    function fallback(){
+      openSheet(text + (url ? '\n' + url : ''));
+      toast('공유할 내용을 열었어요. 길게 눌러 복사해 보내 주세요.');
+      stats.track('result_shared', { method: 'copy', card: card.en });
+    }
+
+    if (navigator.share){
+      try {
+        const p = navigator.share(payload);
+        if (p && typeof p.then === 'function'){
+          p.then(function(){
+            stats.track('result_shared', { method: 'native', card: card.en });
+          }).catch(function(err){
+            if (err && err.name === 'AbortError') return; // 사용자가 공유를 닫았어요
+            fallback();
+          });
+          return;
+        }
+        stats.track('result_shared', { method: 'native', card: card.en });
+        return;
+      } catch(e){}
+    }
+    fallback();
   }
 
   function bridgeHTML(card, t){
@@ -1641,9 +1805,29 @@ const TAROT = [
     // 결제·신청 링크를 넣으면 모달에 '결제 페이지 열기' 버튼이 생겨요. (예: 카카오 오픈채팅, 토스, 구글폼)
     PAYMENT_URL: '',
     PRICE: 3900,
-    PRICE_WAS: 9900
+    PRICE_WAS: 9900,
+    // 공유하기에 넣을 공개 주소. 비우면 지금 열린 주소를 써요.
+    SITE_URL: 'https://dlqudrjs123456-hub.github.io/nyang---tarot/',
+    // GA4 측정 ID(G-XXXXXXX). 비워 두면 외부 요청이 하나도 생기지 않아요.
+    GA_MEASUREMENT_ID: ''
   };
   const won = function(n){ return Number(n).toLocaleString('ko-KR') + '원'; };
+
+  /* GA4는 ID를 넣었을 때만 불러와요. 비어 있으면 스크립트도 요청도 없어요. */
+  function initGA(){
+    const id = CONFIG.GA_MEASUREMENT_ID;
+    if (!id || !/^G-[A-Z0-9]{4,}$/i.test(id)) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', id, { anonymize_ip: true });
+    try {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+      document.head.appendChild(s);
+    } catch(e){}
+  }
 
   const gridEl = $('#three-grid');
   const stepsEl = $('#steps');
@@ -1829,6 +2013,7 @@ const TAROT = [
       unlockBtn.classList.toggle('on', deep.unlocked);
       unlockBtn.textContent = deep.unlocked ? '🔒 미리보기 끄고 다시 잠그기' : '🔓 미리보기(테스트용 잠금 해제)';
     }
+    renderStats();
   }
 
   function drawFirst(){
@@ -1895,7 +2080,8 @@ const TAROT = [
     blog: '블로그',
     naver: '네이버',
     kakao: '카카오톡',
-    openchat: '오픈채팅'
+    openchat: '오픈채팅',
+    share: '공유 링크'
   };
 
   function paramSource(){
@@ -1971,6 +2157,7 @@ const TAROT = [
   function openOrder(){
     syncOrder();
     loadPre();
+    stats.track('payment_modal_opened', { price: CONFIG.PRICE, source: state.src || 'direct' });
     orderEl.classList.add('on');
     orderEl.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -2026,6 +2213,7 @@ const TAROT = [
       preForm.hidden = true;
       preDone.hidden = false;
       toast('신청서를 앱에 저장했어요 🐾');
+      stats.track('application_submitted', { price: CONFIG.PRICE });
     });
 
     const editBtn = $('#pre-edit');
@@ -2040,6 +2228,7 @@ const TAROT = [
   function jumpToDeep(cardName){
     if (cardName) deep.ctx = cardName;
     renderDeepTopic();
+    stats.track('deep_reading_clicked', { from: cardName ? 'bridge' : 'nav' });
     const sec = document.getElementById('three');
     if (sec) sec.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
   }
@@ -2061,6 +2250,11 @@ const TAROT = [
   document.addEventListener('click', function(e){
     const t = e.target && e.target.closest ? e.target.closest('[data-bridge]') : null;
     if (t) jumpToDeep(t.getAttribute('data-bridge'));
+  });
+
+  document.addEventListener('click', function(e){
+    const a = e.target && e.target.closest ? e.target.closest('a[href="#three"]') : null;
+    if (a) stats.track('deep_reading_clicked', { from: 'hero' });
   });
 
   /* ---------- 기록 ---------- */
@@ -2158,6 +2352,7 @@ const TAROT = [
     b.addEventListener('click', function(){
       const target = document.getElementById(b.dataset.go);
       if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      if (b.dataset.go === 'three') stats.track('deep_reading_clicked', { from: 'nav' });
     });
   });
 
@@ -2199,6 +2394,8 @@ const TAROT = [
   renderDeepTopic();
   renderDeep();
   renderRecords();
+  initGA();
+  stats.track('page_view', { source: state.src || 'direct' });
 })();
 </script>
 </body>

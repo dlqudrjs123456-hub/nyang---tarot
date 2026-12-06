@@ -843,7 +843,7 @@
   .shake{animation:shakeX .34s ease}
   @keyframes shakeX{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
   #deep-full{scroll-margin-top:84px}
-  #deep-full.reveal{animation:reportIn .5s cubic-bezier(.2,.85,.25,1) both}
+  #deep-full.just-opened{animation:reportIn .5s cubic-bezier(.2,.85,.25,1) both}
   @keyframes reportIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
   .modal-foot{font-size:10.5px;color:var(--muted);line-height:1.6;text-align:center}
 
@@ -2089,9 +2089,9 @@ const TAROT = [
     stats.track('reading_unlocked', { method: method, price: CONFIG.PRICE });
     if (!silent) toast('열렸어요! 3장 심화 리딩을 바로 볼 수 있어요 🔓');
     if (deepFullEl){
-      deepFullEl.classList.remove('reveal');
+      deepFullEl.classList.remove('just-opened');
       void deepFullEl.offsetWidth;
-      deepFullEl.classList.add('reveal');
+      deepFullEl.classList.add('just-opened');
     }
   }
 

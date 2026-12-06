@@ -1,0 +1,2205 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="귀여운 냥이와 함께 오늘 내 마음을 차분히 들여다보는 타로 리딩. 오늘의 냥타로 1장과 3장 마음정리 리딩.">
+<meta name="theme-color" content="#f7f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161320" media="(prefers-color-scheme: dark)">
+<title>오늘의 냥타로</title>
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f7f5f1;
+    --ink:#242238;
+    --muted:#6f6b7b;
+    --card:#fffdfa;
+    --line:#e8e2dc;
+    --accent:#7b5bb5;
+    --accent-ink:#5f3f9b;
+    --soft:#eee9f7;
+    --cream:#fff8ee;
+    --deep:#1d1b36;
+    --deep-2:#4a3a72;
+    --sun-1:#f3c8a0;
+    --sun-2:#dc94a0;
+    --topbar:rgba(247,245,241,.87);
+    --dim:rgba(247,245,241,.5);
+    --shadow:0 18px 45px rgba(46,36,76,.10);
+    --shadow-sm:0 8px 24px rgba(46,36,76,.06);
+    --shadow-lift:0 22px 38px rgba(46,36,76,.16);
+    --r-lg:26px;
+    --r-md:18px;
+    --r-sm:12px;
+    --f-read:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,-apple-system,sans-serif;
+    --f-display:"Hahmlet","Pretendard","Apple SD Gothic Neo",serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#161320;
+      --ink:#f2edf8;
+      --muted:#a8a2ba;
+      --card:#201c2c;
+      --line:#352f46;
+      --accent:#b49ce6;
+      --accent-ink:#cbb6f2;
+      --soft:#292238;
+      --cream:#241f30;
+      --deep:#141126;
+      --deep-2:#3d3163;
+      --sun-1:#b1856b;
+      --sun-2:#a3646f;
+      --topbar:rgba(22,19,32,.87);
+      --dim:rgba(22,19,32,.55);
+      --shadow:0 18px 45px rgba(0,0,0,.5);
+      --shadow-sm:0 8px 24px rgba(0,0,0,.35);
+      --shadow-lift:0 22px 38px rgba(0,0,0,.55);
+    }
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--f-read);
+    font-size:16px;
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-tap-highlight-color:transparent;
+    background-image:
+      radial-gradient(1100px 560px at 82% -12%, rgba(123,91,181,.12), transparent 62%),
+      radial-gradient(860px 480px at -6% 18%, rgba(243,200,160,.18), transparent 58%);
+    background-repeat:no-repeat;
+  }
+  @media (prefers-color-scheme: dark){
+    body{background-image:
+      radial-gradient(1100px 560px at 82% -12%, rgba(180,156,230,.14), transparent 62%),
+      radial-gradient(860px 480px at -6% 18%, rgba(177,133,107,.12), transparent 58%);}
+  }
+  img,svg{max-width:100%}
+  button,input,textarea{font:inherit;color:inherit}
+  button{cursor:pointer;border:0;background:none}
+  h1,h2,h3,p{margin:0}
+  a{color:inherit}
+
+  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 clamp(18px,4.6vw,28px)}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--bg);padding:10px 14px;z-index:99;border-radius:0 0 12px 0}
+  .skip:focus{left:0}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:40;
+    background:var(--topbar);
+    -webkit-backdrop-filter:blur(16px) saturate(1.1);
+    backdrop-filter:blur(16px) saturate(1.1);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:11px 0;min-width:0;
+  }
+  .logo{
+    display:flex;align-items:center;gap:7px;
+    font-size:17px;font-weight:800;letter-spacing:-.045em;
+    white-space:nowrap;flex:0 0 auto;padding:4px 2px;
+  }
+  .logo svg{width:22px;height:22px;color:var(--accent);flex:0 0 auto}
+  .logo b{font-weight:800}
+  .logo span{color:var(--accent)}
+  .pills{
+    display:flex;align-items:center;gap:4px;min-width:0;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+    padding:2px;
+  }
+  .pills::-webkit-scrollbar{display:none}
+  .pill{
+    flex:0 0 auto;padding:8px 11px;border-radius:999px;
+    font-size:12.5px;font-weight:700;color:var(--muted);
+    border:1px solid transparent;transition:background .2s,color .2s,border-color .2s;
+    white-space:nowrap;
+  }
+  .pill:hover{background:var(--soft);color:var(--accent-ink)}
+  .pill.on{background:var(--soft);color:var(--accent-ink);border-color:var(--line)}
+  @media (max-width:430px){
+    .topbar-in{flex-wrap:wrap;row-gap:4px}
+    .pills{width:100%;justify-content:space-between;overflow:visible}
+    .pill{flex:1 1 auto;text-align:center;padding:7px 6px;font-size:12px}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+    gap:clamp(24px,5vw,52px);align-items:center;
+    padding:clamp(32px,6vw,62px) 0 clamp(38px,7vw,70px);
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:7px 13px;border-radius:999px;background:var(--soft);
+    color:var(--accent-ink);font-size:12.5px;font-weight:700;letter-spacing:-.01em;
+  }
+  .eyebrow i{width:5px;height:5px;border-radius:50%;background:var(--accent);display:block}
+  .hero h1{
+    margin:16px 0 14px;
+    font-size:clamp(33px,7.4vw,62px);
+    line-height:1.1;letter-spacing:-.058em;font-weight:800;
+    word-break:keep-all;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero .sub{
+    color:var(--muted);font-size:clamp(14.5px,3.5vw,17px);
+    max-width:46ch;word-break:keep-all;letter-spacing:-.01em;
+  }
+  .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:clamp(20px,4vw,28px)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    padding:13px 18px;border-radius:14px;border:1px solid transparent;
+    font-size:14.5px;font-weight:700;letter-spacing:-.01em;
+    text-decoration:none;transition:transform .18s,box-shadow .18s,background .18s,border-color .18s;
+    line-height:1.2;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--ink);color:var(--bg);box-shadow:0 10px 22px rgba(36,34,56,.18)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 14px 26px rgba(36,34,56,.24)}
+  .btn-ghost{background:var(--card);border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm);border-color:var(--accent)}
+  .btn-soft{background:var(--soft);color:var(--accent-ink);border-color:transparent}
+  .btn-soft:hover{background:var(--accent);color:var(--card)}
+  .btn-sm{padding:10px 14px;border-radius:12px;font-size:13.5px}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+
+  .hero-art{
+    position:relative;display:grid;place-items:center;
+    min-height:clamp(270px,44vw,380px);isolation:isolate;
+    padding:clamp(10px,2vw,18px) 0;
+  }
+  .sun{
+    position:absolute;inset:0;margin:auto;z-index:0;
+    width:clamp(196px,42vw,268px);aspect-ratio:1;border-radius:50%;
+    background:linear-gradient(150deg,var(--sun-1),var(--sun-2));
+    opacity:.5;filter:saturate(.9);
+  }
+  .ring{
+    position:absolute;inset:0;margin:auto;z-index:0;
+    width:clamp(228px,48vw,306px);aspect-ratio:1;
+    border-radius:50%;border:1px dashed rgba(123,91,181,.32);
+    animation:spin 60s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .spark{position:absolute;color:var(--accent);opacity:.55;z-index:1}
+  .spark.s1{width:14px;height:14px;top:9%;left:16%}
+  .spark.s2{width:9px;height:9px;top:22%;right:10%}
+  .spark.s3{width:11px;height:11px;bottom:14%;right:22%}
+
+  .deck-wrap{position:relative;z-index:2;transform:rotate(6deg)}
+  .deck-ears{
+    position:absolute;z-index:0;top:-9%;left:6%;width:88%;height:auto;
+    color:#fdf7ec;filter:drop-shadow(0 2px 2px rgba(46,36,76,.12));
+  }
+  .deck-wrap::before{
+    content:"";position:absolute;inset:8% -7% -5% 8%;
+    border-radius:20px;border:6px solid #fdf7ec;
+    background:linear-gradient(150deg,#2c2a4e,#5a4788);
+    opacity:.45;transform:rotate(-7deg);
+  }
+  .deck{
+    position:relative;z-index:1;width:clamp(146px,27vw,192px);aspect-ratio:2/3.02;
+    border-radius:20px;border:7px solid #fdf7ec;
+    background:linear-gradient(152deg,#262345 0%,#3a2f5f 52%,#4d3b7a 100%);
+    box-shadow:var(--shadow);display:grid;place-items:center;
+    overflow:hidden;color:#fff8ea;
+  }
+  .deck::before{
+    content:"";position:absolute;inset:9px;border:1px solid rgba(255,248,234,.26);border-radius:11px;
+  }
+  .deck::after{
+    content:"";position:absolute;inset:0;border-radius:12px;
+    background:radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,.12), transparent 55%);
+    pointer-events:none;
+  }
+  .deck-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.6vw,13px)}
+  .deck .star{width:clamp(46px,9vw,62px);height:clamp(46px,9vw,62px);color:#f4d2a9;opacity:.95}
+  .deck-word{
+    font-size:clamp(11px,2.1vw,13px);letter-spacing:.32em;
+    line-height:1.9;text-align:center;color:#fff8ea;text-indent:.32em;
+  }
+  .deck-div{width:34px;height:1px;background:rgba(255,248,234,.4)}
+  .deck .paw{width:clamp(17px,3.4vw,21px);height:clamp(17px,3.4vw,21px);color:#f4d2a9;opacity:.8}
+
+  .float{
+    position:absolute;z-index:3;display:flex;align-items:center;gap:6px;
+    padding:9px 12px;border-radius:14px;background:var(--card);
+    border:1px solid var(--line);box-shadow:var(--shadow-sm);
+    font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;
+    letter-spacing:-.015em;
+  }
+  .float i{width:5px;height:5px;border-radius:50%;background:var(--accent);display:block;flex:0 0 auto}
+  .f1{top:4%;right:0;animation:bob 6s ease-in-out infinite}
+  .f2{bottom:6%;left:0;animation:bob 7.5s ease-in-out .8s infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:minmax(0,1fr);padding-top:26px}
+    .hero-art{order:2;margin-top:6px}
+    .hero .sub{max-width:none}
+    .f1{right:2%}
+    .f2{left:2%}
+  }
+
+  /* ---------- sections ---------- */
+  .sec{padding:clamp(44px,7.6vw,76px) 0;scroll-margin-top:84px}
+  .sec.alt{
+    background:linear-gradient(180deg,rgba(123,91,181,.055),rgba(123,91,181,0));
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  @media (prefers-color-scheme: dark){
+    .sec.alt{background:linear-gradient(180deg,rgba(180,156,230,.07),rgba(180,156,230,0))}
+  }
+  .sec-head{display:flex;flex-direction:column;gap:7px;margin-bottom:clamp(16px,3.4vw,26px)}
+  .kicker{
+    font-size:11.5px;font-weight:800;letter-spacing:.16em;
+    color:var(--accent-ink);text-transform:uppercase;
+  }
+  .sec h2{
+    font-size:clamp(24px,5.2vw,36px);line-height:1.2;
+    letter-spacing:-.048em;font-weight:800;word-break:keep-all;
+  }
+  .sec h2 em{font-style:normal;color:var(--accent)}
+  .lede{color:var(--muted);font-size:clamp(13.5px,3.3vw,15.5px);max-width:62ch;word-break:keep-all}
+  .sec-head-row{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+  @media (max-width:640px){.sec-head-row{flex-direction:column;align-items:flex-start}}
+  .today{
+    display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;
+    border:1px solid var(--line);background:var(--card);
+    font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;
+  }
+  .today svg{width:14px;height:14px;color:var(--accent)}
+
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+    box-shadow:var(--shadow-sm);padding:clamp(15px,4.2vw,32px);
+  }
+
+  /* topic chips */
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{
+    padding:9px 13px;border-radius:999px;border:1px solid var(--line);
+    background:var(--bg);color:var(--muted);font-size:13px;font-weight:650;
+    transition:.2s;letter-spacing:-.01em;
+  }
+  .chip:hover{border-color:var(--accent);color:var(--accent-ink)}
+  .chip[aria-pressed="true"]{
+    background:var(--accent);border-color:var(--accent);color:var(--card);
+    box-shadow:0 8px 18px rgba(123,91,181,.24);
+  }
+  .chips-label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:-.01em;margin-bottom:8px}
+
+  .pawline{
+    display:flex;align-items:center;gap:11px;
+    margin:clamp(16px,3.4vw,22px) 0 4px;
+    padding:11px 13px;border-radius:16px;background:var(--soft);
+    border:1px solid rgba(123,91,181,.14);
+  }
+  .pawline .cat{width:42px;height:42px;flex:0 0 auto;color:var(--accent)}
+  .pawline p{font-size:13.5px;line-height:1.5;color:var(--ink);letter-spacing:-.015em;word-break:keep-all}
+  .pawline b{color:var(--accent-ink);font-weight:800}
+  .cat-breathe{animation:breathe 5s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.02)}}
+
+  /* card spread */
+  .spread{
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:clamp(5px,1.7vw,14px);max-width:560px;margin:12px auto 2px;
+    padding:6px 2px 2px;
+  }
+  .tcard{
+    position:relative;width:100%;aspect-ratio:2/3.12;padding:0;background:none;
+    border:0;border-radius:12px;perspective:900px;
+    transition:transform .25s ease;
+  }
+  .tcard:not(.picked):hover{transform:translateY(-7px)}
+  .tcard:not(.picked):active{transform:translateY(-3px) scale(.985)}
+  .tcard .in{
+    display:block;position:relative;width:100%;height:100%;border-radius:12px;
+    transform-style:preserve-3d;
+    transition:transform .78s cubic-bezier(.2,.75,.2,1);
+    will-change:transform;
+  }
+  .tcard.picked .in{transform:rotateY(180deg)}
+  .tcard.picked{
+    transform:translateY(-8px);border-radius:12px;
+    animation:halo 1.8s ease-out .1s 1 both;
+  }
+  @keyframes halo{
+    0%{box-shadow:0 0 0 0 rgba(123,91,181,.38)}
+    65%{box-shadow:0 0 0 9px rgba(123,91,181,0)}
+    100%{box-shadow:0 0 22px 3px rgba(123,91,181,.22)}
+  }
+  .tcard.dimmed{opacity:.34;filter:saturate(.6);transition:opacity .4s,filter .4s}
+  .face{
+    position:absolute;inset:0;border-radius:12px;overflow:hidden;
+    -webkit-backface-visibility:hidden;backface-visibility:hidden;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+  }
+  .back{
+    background:linear-gradient(155deg,#262345,#4a3a72);
+    border:2px solid #fdf7ec;color:rgba(255,248,234,.55);
+    box-shadow:0 10px 22px rgba(29,27,54,.24);
+    gap:3px;
+  }
+  .back::before{
+    content:"";position:absolute;inset:5px;border-radius:7px;
+    border:1px solid rgba(255,248,234,.22);
+  }
+  .back::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(120% 70% at 25% 0%,rgba(255,255,255,.14),transparent 60%);
+  }
+  .back .paw{width:clamp(15px,3.6vw,24px);height:clamp(15px,3.6vw,24px);opacity:.72;position:relative;z-index:1}
+  .back .corner{position:absolute;font-size:8px;color:rgba(244,210,169,.7);z-index:1}
+  .back .corner.tl{top:7px;left:8px}
+  .back .corner.br{bottom:7px;right:8px}
+  .front{
+    transform:rotateY(180deg);
+    background:var(--card);border:1px solid var(--line);
+    box-shadow:var(--shadow-sm);gap:clamp(3px,.8vw,6px);padding:6px 4px;
+  }
+  .front > svg{
+    width:clamp(20px,4.6vw,30px);height:clamp(20px,4.6vw,30px);
+    color:var(--accent);flex:0 0 auto;
+  }
+  .front .nm{
+    font-family:var(--f-display);font-size:clamp(9px,1.9vw,12px);
+    color:var(--ink);letter-spacing:-.02em;text-align:center;line-height:1.25;
+    word-break:keep-all;
+  }
+  .tcard:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+
+  .spread-note{
+    text-align:center;font-size:11.5px;color:var(--muted);margin-top:10px;letter-spacing:-.01em;
+  }
+
+  /* reading */
+  .reveal{display:none}
+  .reveal.show{display:block;animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .reading{
+    position:relative;margin-top:clamp(16px,3.4vw,24px);
+    border-top:1px dashed var(--line);padding-top:clamp(16px,3.4vw,22px);
+  }
+  .r-head{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .r-sym{
+    width:48px;height:48px;flex:0 0 auto;border-radius:14px;
+    display:grid;place-items:center;background:var(--soft);color:var(--accent);
+  }
+  .r-sym svg{width:28px;height:28px}
+  .r-title{min-width:0;flex:1 1 200px}
+  .r-title h3{
+    font-family:var(--f-display);font-size:clamp(20px,4.4vw,25px);
+    letter-spacing:-.03em;line-height:1.3;font-weight:600;
+  }
+  .r-title .en{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+  .kw{
+    display:inline-flex;align-items:center;gap:6px;margin-top:8px;
+    padding:5px 10px;border-radius:999px;background:var(--soft);
+    color:var(--accent-ink);font-size:12px;font-weight:750;letter-spacing:-.01em;
+  }
+  .r-meta{font-size:11.5px;color:var(--muted);margin:12px 0 0;letter-spacing:-.01em}
+  .r-text{
+    margin:12px 0 0;font-size:15px;line-height:1.78;color:var(--ink);
+    word-break:keep-all;letter-spacing:-.012em;
+  }
+  .r-text strong{color:var(--accent-ink);font-weight:750}
+  .catline{
+    display:flex;gap:10px;align-items:flex-start;
+    margin-top:14px;padding:13px 14px;border-radius:16px;
+    background:var(--soft);border:1px solid rgba(123,91,181,.14);
+  }
+  .catline svg{width:30px;height:30px;flex:0 0 auto;color:var(--accent);margin-top:1px}
+  .catline p{
+    font-family:var(--f-display);font-size:14.5px;line-height:1.62;
+    color:var(--ink);letter-spacing:-.015em;word-break:keep-all;
+  }
+  .catline b{display:block;font-family:var(--f-read);font-size:10.5px;font-weight:800;
+    letter-spacing:.1em;color:var(--accent-ink);margin-bottom:2px}
+  .r-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+
+  /* three card */
+  .three-grid{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:clamp(7px,2.2vw,16px);margin:4px 0 16px;
+  }
+  .slot{
+    display:flex;flex-direction:column;align-items:center;gap:7px;
+    padding:10px 7px 11px;border-radius:16px;
+    border:1px dashed var(--line);background:var(--bg);
+    transition:background .3s,border-color .3s,box-shadow .3s;
+    min-width:0;
+  }
+  .slot.filled{border-style:solid;border-color:var(--line);background:var(--card);box-shadow:var(--shadow-sm)}
+  .slot .pos{
+    display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;
+    color:var(--accent-ink);letter-spacing:-.01em;text-align:center;line-height:1.2;
+  }
+  .slot .pos i{
+    display:grid;place-items:center;width:17px;height:17px;flex:0 0 auto;
+    border-radius:50%;background:var(--soft);color:var(--accent-ink);
+    font-style:normal;font-size:9.5px;font-weight:800;
+  }
+  .slot .mini{
+    position:relative;width:100%;max-width:86px;aspect-ratio:2/3.1;
+    border-radius:9px;display:grid;place-items:center;gap:2px;
+    background:linear-gradient(155deg,#262345,#4a3a72);
+    border:2px solid #fdf7ec;color:rgba(255,248,234,.5);
+    box-shadow:0 6px 14px rgba(29,27,54,.18);
+  }
+  .slot.filled .mini{
+    background:var(--card);border:1px solid var(--line);color:var(--accent);
+    box-shadow:var(--shadow-sm);animation:flipIn .6s cubic-bezier(.2,.8,.2,1) both;
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  @keyframes flipIn{
+    0%{transform:rotateY(90deg) scale(.92);opacity:.2}
+    100%{transform:none;opacity:1}
+  }
+  .slot .mini svg{width:clamp(16px,4.2vw,24px);height:clamp(16px,4.2vw,24px)}
+  .slot .mini .mnm{
+    font-family:var(--f-display);font-size:clamp(9px,2vw,11.5px);
+    color:var(--ink);line-height:1.2;text-align:center;letter-spacing:-.02em;
+  }
+  .slot .mkw{font-size:10px;color:var(--muted);text-align:center;line-height:1.35;letter-spacing:-.01em}
+  .slot .qmark{font-size:17px;font-weight:800;opacity:.65}
+
+  .field{margin:14px 0 0}
+  .field label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+  .field textarea{
+    width:100%;resize:none;min-height:52px;padding:11px 13px;
+    border-radius:12px;border:1px solid var(--line);background:var(--bg);
+    font-size:14px;line-height:1.55;letter-spacing:-.01em;
+    transition:border-color .2s,background .2s;
+  }
+  .field textarea:focus{outline:none;border-color:var(--accent);background:var(--card)}
+  .field textarea::placeholder{color:var(--muted);opacity:.75}
+  .field .hint{font-size:11px;color:var(--muted);margin-top:5px;display:flex;justify-content:space-between;gap:10px}
+
+  .steps{display:flex;align-items:center;gap:6px;margin:2px 0 12px}
+  .steps span{width:6px;height:6px;border-radius:50%;background:var(--line);transition:.3s}
+  .steps span.on{background:var(--accent);width:18px;border-radius:999px}
+
+  .note{
+    margin-top:16px;padding:16px;border-radius:18px;
+    background:var(--soft);border:1px solid rgba(123,91,181,.16);
+    animation:rise .5s both;
+  }
+  .note h3{
+    font-family:var(--f-display);font-size:16.5px;letter-spacing:-.02em;
+    display:flex;align-items:center;gap:7px;margin-bottom:9px;color:var(--ink);
+  }
+  .note h3 svg{width:17px;height:17px;color:var(--accent)}
+  .note p{font-size:14px;line-height:1.75;color:var(--ink);margin:0 0 8px;word-break:keep-all;letter-spacing:-.012em}
+  .note p:last-child{margin-bottom:0}
+  .note p b{color:var(--accent-ink)}
+
+  /* records */
+  .rec-list{display:flex;flex-direction:column;gap:9px}
+  .rec{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;
+    gap:4px 12px;padding:13px 14px;border-radius:16px;
+    border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow-sm);
+    min-width:0;
+  }
+  .rec .meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:11px;color:var(--muted);letter-spacing:-.01em}
+  .rec .meta .tag{
+    padding:3px 8px;border-radius:999px;background:var(--soft);
+    color:var(--accent-ink);font-weight:750;font-size:10.5px;
+  }
+  .rec .rt{
+    grid-column:1;font-family:var(--f-display);font-size:15.5px;
+    letter-spacing:-.02em;line-height:1.4;word-break:keep-all;
+  }
+  .rec .rq{grid-column:1;font-size:12.5px;color:var(--muted);word-break:keep-all;line-height:1.5}
+  .rec .rq::before{content:"“"}.rec .rq::after{content:"”"}
+  .del{
+    grid-column:2;grid-row:1 / span 3;align-self:center;
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    padding:8px 10px;border-radius:10px;border:1px solid transparent;
+    font-size:11.5px;font-weight:700;color:var(--muted);
+    transition:.2s;white-space:nowrap;
+  }
+  .del svg{width:14px;height:14px}
+  .del:hover{color:#a4485a;background:rgba(180,80,100,.08)}
+  .del.armed{color:#fff;background:#a4485a;border-color:#a4485a}
+  .del.armed:hover{color:#fff;background:#8f3a4c}
+  @media (prefers-color-scheme: dark){
+    .del:hover{color:#eba1ae;background:rgba(235,161,174,.1)}
+    .del.armed{color:#1d1520;background:#eba1ae;border-color:#eba1ae}
+  }
+
+  .empty{
+    text-align:center;padding:clamp(26px,6vw,40px) 18px;
+    border:1px dashed var(--line);border-radius:20px;color:var(--muted);
+  }
+  .empty svg{width:54px;height:54px;color:var(--accent);opacity:.5;margin-bottom:10px}
+  .empty p{font-size:13.5px;line-height:1.65;word-break:keep-all}
+  .empty p b{color:var(--ink);font-weight:700}
+  .rec-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+  .rec-count{font-size:12px;color:var(--muted);font-weight:650}
+  .rec-count b{color:var(--accent-ink)}
+
+  /* footer + toast */
+  .foot{
+    padding:28px 0 calc(38px + env(safe-area-inset-bottom));
+    border-top:1px solid var(--line);
+    text-align:center;color:var(--muted);font-size:12px;line-height:1.9;
+    letter-spacing:-.01em;
+  }
+  .foot .brand{font-weight:800;color:var(--ink);letter-spacing:-.02em}
+  .foot .brand span{color:var(--accent)}
+  .foot .tiny{opacity:.8;margin-top:4px}
+
+  .sheet{
+    position:fixed;inset:0;z-index:78;display:none;
+    align-items:center;justify-content:center;padding:16px;
+    background:rgba(20,15,40,.5);
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  }
+  .sheet.on{display:flex}
+  .sheet-box{
+    width:100%;max-width:480px;max-height:80vh;display:flex;flex-direction:column;
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .sheet-head{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:12px 14px;border-bottom:1px solid var(--line);flex:0 0 auto;
+  }
+  .sheet-head h3{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+  .sheet-head button{
+    font-size:13px;font-weight:700;color:var(--accent-ink);
+    padding:6px 10px;border-radius:9px;background:var(--soft);
+  }
+  .sheet-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;min-height:0}
+  .sheet-body p{font-size:11.5px;color:var(--muted);line-height:1.5;letter-spacing:-.01em}
+  .sheet-text{
+    min-height:170px;max-height:56vh;overflow:auto;
+    white-space:pre-wrap;word-break:break-word;
+    font-family:var(--f-read);font-size:13.5px;line-height:1.72;letter-spacing:-.01em;
+    background:var(--bg);border:1px solid var(--line);border-radius:12px;
+    padding:12px;color:var(--ink);
+    -webkit-user-select:text;user-select:text;
+  }
+
+  .toast{
+    position:fixed;left:50%;z-index:80;
+    bottom:calc(20px + env(safe-area-inset-bottom));
+    transform:translate(-50%,14px);
+    max-width:calc(100vw - 32px);
+    background:var(--ink);color:var(--bg);
+    padding:10px 16px;border-radius:999px;
+    font-size:13px;font-weight:650;letter-spacing:-.01em;
+    box-shadow:0 12px 30px rgba(20,15,40,.28);
+    opacity:0;pointer-events:none;
+    transition:opacity .25s,transform .25s;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- 유입 배지 ---------- */
+  .source{
+    display:none;align-items:center;gap:8px;width:fit-content;max-width:100%;
+    margin:0 0 14px;padding:8px 13px 8px 11px;border-radius:999px;
+    background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+    font-size:12.5px;font-weight:650;color:var(--ink);
+    letter-spacing:-.015em;line-height:1.5;word-break:keep-all;
+  }
+  .source.on{display:inline-flex;animation:rise .55s .12s both}
+  .source .em{font-size:14px;line-height:1;flex:0 0 auto}
+  .source b{color:var(--accent-ink);font-weight:800}
+
+  /* ---------- 1장 → 3장 연결 카드 ---------- */
+  .bridge{
+    position:relative;margin-top:18px;padding:16px 16px 15px;border-radius:20px;
+    background:
+      radial-gradient(140% 120% at 100% 0%, rgba(123,91,181,.16), transparent 62%),
+      var(--cream);
+    border:1px solid rgba(123,91,181,.24);
+    box-shadow:var(--shadow-sm);overflow:hidden;
+  }
+  .bridge::after{
+    content:"";position:absolute;right:-28px;top:-26px;width:100px;height:100px;border-radius:50%;
+    background:radial-gradient(circle, rgba(243,200,160,.55), transparent 70%);
+    pointer-events:none;
+  }
+  .bridge-head{position:relative;display:flex;gap:10px;align-items:flex-start}
+  .bridge-moon{font-size:19px;line-height:1.4;flex:0 0 auto}
+  .bridge h3{
+    font-family:var(--f-display);font-size:16px;line-height:1.5;font-weight:600;
+    letter-spacing:-.02em;color:var(--ink);margin-bottom:6px;word-break:keep-all;
+  }
+  .bridge p{font-size:13px;line-height:1.7;color:var(--muted);letter-spacing:-.012em;word-break:keep-all}
+  .bridge p b{color:var(--accent-ink);font-weight:800}
+  .bridge .btn{position:relative;width:100%;margin-top:13px}
+  .bridge-note{margin-top:8px !important;text-align:center;font-size:11px !important;color:var(--muted) !important}
+  @media (prefers-color-scheme: dark){
+    .bridge{background:radial-gradient(140% 120% at 100% 0%, rgba(180,156,230,.16), transparent 62%), var(--cream)}
+  }
+
+  /* ---------- 3장 심화 리딩 ---------- */
+  .deep-topic{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;min-width:0}
+  .deep-topic .tp{
+    display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;
+    background:var(--soft);color:var(--accent-ink);
+    font-size:11.5px;font-weight:750;letter-spacing:-.01em;max-width:100%;
+    word-break:keep-all;
+  }
+  .deep-topic button{
+    font-size:11.5px;font-weight:700;color:var(--muted);padding:5px 3px;
+    text-decoration:underline;text-underline-offset:3px;text-decoration-style:dotted;
+  }
+  .deep-topic button:hover{color:var(--accent-ink)}
+
+  .slot .mini.locked{position:relative;overflow:hidden;filter:saturate(.85)}
+  .slot .mini.locked .blur{
+    position:absolute;inset:-12%;
+    background:
+      radial-gradient(34% 28% at 50% 36%, rgba(244,210,169,.8), transparent 72%),
+      radial-gradient(26% 20% at 26% 64%, rgba(255,255,255,.32), transparent 72%),
+      radial-gradient(26% 20% at 74% 68%, rgba(255,255,255,.28), transparent 72%);
+    filter:blur(6px);
+  }
+  .slot .mini.locked .lockb{
+    position:relative;z-index:2;display:grid;place-items:center;
+    width:25px;height:25px;border-radius:50%;
+    background:rgba(18,14,34,.55);color:#fff8ea;font-size:11px;
+    border:1px solid rgba(255,248,234,.28);
+    box-shadow:0 2px 10px rgba(0,0,0,.35);
+  }
+
+  .lockbox{
+    margin-top:14px;padding:16px;border-radius:20px;
+    background:var(--bg);border:1px solid var(--line);
+  }
+  .lockbox-head{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px}
+  .lockbox-head .lk{
+    display:grid;place-items:center;flex:0 0 auto;width:30px;height:30px;
+    border-radius:10px;background:var(--soft);color:var(--accent-ink);font-size:13px;
+  }
+  .lockbox-head h3{
+    font-family:var(--f-display);font-size:15px;line-height:1.45;
+    letter-spacing:-.02em;font-weight:600;margin-bottom:3px;
+  }
+  .lockbox-head p{font-size:11.5px;color:var(--muted);line-height:1.6;word-break:keep-all}
+  .perks{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:9px}
+  .perks li{display:flex;gap:9px;align-items:flex-start}
+  .perks li i{
+    display:grid;place-items:center;flex:0 0 auto;width:18px;height:18px;
+    border-radius:50%;background:var(--soft);color:var(--accent-ink);
+    font-style:normal;font-size:9px;margin-top:2px;
+  }
+  .perks li b{display:block;font-size:13px;font-weight:700;color:var(--ink);letter-spacing:-.015em;line-height:1.45}
+  .perks li span{display:block;font-size:11px;color:var(--muted);line-height:1.55;margin-top:1px}
+  .price{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .price .now, .order-price .now{
+    display:inline-flex;align-items:baseline;gap:5px;
+    padding:6px 12px;border-radius:999px;background:var(--soft);
+    color:var(--accent-ink);font-size:11.5px;font-weight:750;letter-spacing:-.01em;
+  }
+  .price .now b, .order-price .now b{font-size:18px;font-weight:800;letter-spacing:-.035em}
+  .price s, .order-price s{font-size:12px;color:var(--muted);opacity:.7}
+  .price .off{
+    font-size:10.5px;font-weight:800;letter-spacing:.01em;color:#a4485a;
+    background:rgba(180,80,100,.1);padding:4px 8px;border-radius:999px;
+  }
+  @media (prefers-color-scheme: dark){
+    .price .off{color:#eba1ae;background:rgba(235,161,174,.12)}
+  }
+  .lockbox .btn{width:100%}
+  .pay-note{
+    margin-top:9px;font-size:11px;line-height:1.65;color:var(--muted);
+    text-align:center;word-break:keep-all;
+  }
+
+  .dblock{padding:13px 0;border-top:1px dashed var(--line)}
+  .dblock:first-of-type{border-top:0;padding-top:2px}
+  .dhead{display:flex;gap:9px;align-items:center;margin-bottom:7px}
+  .dsym{
+    width:34px;height:34px;flex:0 0 auto;border-radius:10px;
+    display:grid;place-items:center;background:var(--card);
+    border:1px solid var(--line);color:var(--accent);
+  }
+  .dsym svg{width:21px;height:21px}
+  .dhead b{display:block;font-family:var(--f-display);font-size:14.5px;letter-spacing:-.02em;line-height:1.35}
+  .dhead span{display:block;font-size:10.5px;color:var(--muted);letter-spacing:.02em;line-height:1.4}
+  .dblock p{font-size:14px;line-height:1.75;color:var(--ink);letter-spacing:-.012em;word-break:keep-all}
+  .dsub{margin-top:6px !important;font-size:12.5px !important;color:var(--muted) !important;line-height:1.65 !important}
+  .dtease{
+    margin-top:2px;padding-top:12px;border-top:1px dashed var(--line);
+    font-size:12.5px;line-height:1.7;color:var(--muted);word-break:keep-all;
+  }
+  .dsum{
+    margin-top:12px;padding:11px 13px;border-radius:12px;background:var(--card);
+    border:1px solid var(--line);font-size:12.5px;line-height:1.7;color:var(--ink);
+    letter-spacing:-.012em;word-break:keep-all;
+  }
+  .dsum b{color:var(--accent-ink);font-weight:800;margin-right:4px}
+  .dq{font-size:12.5px !important;color:var(--muted) !important;margin-bottom:2px !important}
+
+  .testbar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    margin-bottom:13px;padding:10px 13px;border-radius:14px;
+    background:var(--soft);border:1px dashed rgba(123,91,181,.45);
+    font-size:11.5px;font-weight:650;color:var(--accent-ink);letter-spacing:-.01em;
+  }
+  .testbar button{
+    font-size:11px;font-weight:700;color:var(--muted);
+    text-decoration:underline;text-underline-offset:3px;padding:4px 2px;
+  }
+  .testbar button:hover{color:var(--accent-ink)}
+
+  /* ---------- 신청 모달 ---------- */
+  .modal{
+    position:fixed;inset:0;z-index:75;display:none;
+    align-items:flex-end;justify-content:center;padding:0;
+    background:rgba(20,15,40,.55);
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  }
+  .modal.on{display:flex}
+  @media (min-width:620px){
+    .modal{align-items:center;padding:18px}
+  }
+  .modal-box{
+    width:100%;max-width:520px;max-height:92vh;
+    display:flex;flex-direction:column;overflow:hidden;
+    background:var(--card);border:1px solid var(--line);
+    border-radius:22px 22px 0 0;box-shadow:var(--shadow-lift);
+    animation:sheetUp .32s cubic-bezier(.2,.85,.25,1) both;
+  }
+  @media (min-width:620px){
+    .modal-box{border-radius:22px;max-height:86vh}
+  }
+  @keyframes sheetUp{from{transform:translateY(18px);opacity:.6}to{transform:none;opacity:1}}
+  .modal-head{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:13px 16px;border-bottom:1px solid var(--line);flex:0 0 auto;background:var(--card);
+  }
+  .modal-head h3{font-size:15px;font-weight:800;letter-spacing:-.025em}
+  .modal-head button{
+    font-size:12.5px;font-weight:700;color:var(--accent-ink);
+    padding:7px 11px;border-radius:10px;background:var(--soft);
+  }
+  .modal-body{
+    padding:14px 16px calc(20px + env(safe-area-inset-bottom));
+    display:flex;flex-direction:column;gap:15px;
+    overflow:auto;min-height:0;
+  }
+  .order-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .mstep{display:flex;flex-direction:column;gap:8px}
+  .mnum{
+    display:flex;align-items:center;gap:7px;
+    font-size:11.5px;font-weight:800;color:var(--accent-ink);letter-spacing:-.01em;
+  }
+  .mnum i{
+    display:grid;place-items:center;width:18px;height:18px;flex:0 0 auto;
+    border-radius:50%;background:var(--accent);color:var(--card);
+    font-style:normal;font-size:10px;font-weight:800;
+  }
+  .mnum .opt{font-weight:600;color:var(--muted)}
+  .mp{font-size:11.5px;line-height:1.65;color:var(--muted);letter-spacing:-.01em;word-break:keep-all}
+  .summary-box{
+    width:100%;min-height:126px;max-height:180px;resize:vertical;
+    padding:11px 12px;border-radius:12px;border:1px solid var(--line);
+    background:var(--bg);color:var(--ink);
+    font-family:var(--f-read);font-size:12.5px;line-height:1.72;letter-spacing:-.01em;
+    -webkit-user-select:text;user-select:text;
+  }
+  .summary-box:focus{outline:none;border-color:var(--accent)}
+  #pre-form{display:grid;gap:9px}
+  .fld{display:flex;flex-direction:column;gap:5px}
+  .fld label{font-size:11.5px;font-weight:700;color:var(--muted)}
+  .fld input{
+    width:100%;padding:11px 12px;border-radius:12px;
+    border:1px solid var(--line);background:var(--bg);font-size:14px;
+    letter-spacing:-.01em;
+  }
+  .fld input:focus{outline:none;border-color:var(--accent);background:var(--card)}
+  .fld .err{display:none;font-size:11px;color:#a4485a}
+  .fld.bad input{border-color:#a4485a}
+  .fld.bad .err{display:block}
+  @media (prefers-color-scheme: dark){ .fld .err{color:#eba1ae} }
+  .order-done{
+    display:flex;flex-direction:column;gap:7px;align-items:flex-start;
+    padding:13px 14px;border-radius:14px;background:var(--soft);
+    border:1px solid rgba(123,91,181,.2);
+  }
+  .order-done b{font-size:13px;color:var(--accent-ink);letter-spacing:-.01em}
+  .order-done p{font-size:12.5px;color:var(--ink);word-break:break-word}
+  .modal-foot{font-size:10.5px;color:var(--muted);line-height:1.6;text-align:center}
+
+  /* ---------- 푸터 미리보기 링크 ---------- */
+  .foot .unlock{
+    display:inline-flex;align-items:center;gap:5px;margin-top:8px;
+    padding:6px 10px;border-radius:999px;border:1px dashed var(--line);
+    font-size:11px;font-weight:650;color:var(--muted);letter-spacing:-.01em;
+  }
+  .foot .unlock.on{color:var(--accent-ink);border-color:rgba(123,91,181,.45);background:var(--soft)}
+
+  [hidden]{display:none !important}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#nyang">본문으로 바로가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="#top" aria-label="마음정리 타로, 맨 위로">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5.2 9.4 4.4 4l4.9 2.9"/>
+        <path d="M18.8 9.4 19.6 4l-4.9 2.9"/>
+        <path d="M12 8.2c4 0 7 3 7 6.6 0 3.1-2.6 5.2-7 5.2s-7-2.1-7-5.2c0-3.6 3-6.6 7-6.6Z"/>
+        <path d="M9.4 14.2h.01M14.6 14.2h.01"/>
+        <path d="M10.8 17c.7.6 1.7.6 2.4 0"/>
+      </svg>
+      <b>마음정리&nbsp;<span>타로</span></b>
+    </a>
+    <nav class="pills" aria-label="페이지 안 이동">
+      <button class="pill on" data-go="nyang" type="button">오늘의 냥타로</button>
+      <button class="pill" data-go="three" type="button">3장 심화 리딩</button>
+      <button class="pill" data-go="records" type="button">내 기록</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div>
+      <div class="source" id="source" role="status"></div>
+      <span class="eyebrow"><i></i>오늘의 고민을 차분하게</span>
+      <h1 id="hero-title">답을 정하기보다<br><em>마음을 정리해요.</em></h1>
+      <p class="sub">귀여운 냥모먼트와 함께 오늘 내 마음을 차분히 들여다보는 타로 리딩</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#nyang">🐱 오늘의 냥타로 1장 뽑기</a>
+        <a class="btn btn-ghost" href="#three">🔮 3장 심화 리딩</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <span class="sun"></span>
+      <span class="ring"></span>
+      <svg class="spark s1" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1.3 6.4 3.3 8.4 9.7 9.7-6.4 1.3-8.4 3.3-9.7 9.7-1.3-6.4-3.3-8.4-9.7-9.7C8.7 10.4 10.7 8.4 12 2Z"/></svg>
+      <svg class="spark s2" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1.3 6.4 3.3 8.4 9.7 9.7-6.4 1.3-8.4 3.3-9.7 9.7-1.3-6.4-3.3-8.4-9.7-9.7C8.7 10.4 10.7 8.4 12 2Z"/></svg>
+      <svg class="spark s3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1.3 6.4 3.3 8.4 9.7 9.7-6.4 1.3-8.4 3.3-9.7 9.7-1.3-6.4-3.3-8.4-9.7-9.7C8.7 10.4 10.7 8.4 12 2Z"/></svg>
+
+      <div class="deck-wrap">
+        <svg class="deck-ears" viewBox="0 0 100 36" aria-hidden="true" fill="#262345" stroke="currentColor" stroke-width="6" stroke-linejoin="round">
+          <path d="M17 34 9 4 44 22 Z"/>
+          <path d="M83 34 91 4 56 22 Z"/>
+        </svg>
+        <div class="deck">
+          <div class="deck-in">
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c1.5 7.4 3.6 9.5 11 11-7.4 1.5-9.5 3.6-11 11-1.5-7.4-3.6-9.5-11-11 7.4-1.5 9.5-3.6 11-11Z"/></svg>
+            <div class="deck-div"></div>
+            <div class="deck-word">마음<br>정리</div>
+            <div class="deck-div"></div>
+            <svg class="paw" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="7" cy="9" r="2.1"/><circle cx="12" cy="7.4" r="2.1"/><circle cx="17" cy="9" r="2.1"/><path d="M12 12.4c2.7 0 4.9 1.9 4.9 4 0 1.7-1.8 2.7-4.9 2.7s-4.9-1-4.9-2.7c0-2.1 2.2-4 4.9-4Z"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <span class="float f1"><i></i>3분이면 충분해요</span>
+      <span class="float f2"><i></i>오늘의 질문을 골라보세요</span>
+    </div>
+  </section>
+
+  <!-- ============ 오늘의 냥타로 ============ -->
+  <section class="sec" id="nyang" aria-labelledby="nyang-title">
+    <div class="wrap">
+      <div class="sec-head sec-head-row">
+        <div class="sec-head" style="margin:0">
+          <span class="kicker">Today's Nyang Tarot</span>
+          <h2 id="nyang-title">오늘의 냥타로 <em>1장</em></h2>
+          <p class="lede">주제를 하나 고르고, 마음에 끌리는 카드를 눌러보세요. 냥이가 오늘의 한 장을 골라줄게요.</p>
+        </div>
+        <span class="today" id="today">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3.2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>
+          <span id="today-text">오늘</span>
+        </span>
+      </div>
+
+      <div class="panel">
+        <p class="chips-label">오늘의 질문 고르기</p>
+        <div class="chips" id="topic-chips" role="group" aria-label="타로 주제">
+          <button class="chip" type="button" data-topic="love" aria-pressed="true">💕 연애·썸</button>
+          <button class="chip" type="button" data-topic="reunion" aria-pressed="false">🌙 재회·연락</button>
+          <button class="chip" type="button" data-topic="work" aria-pressed="false">💼 일·진로</button>
+          <button class="chip" type="button" data-topic="mind" aria-pressed="false">🍃 오늘의 마음</button>
+        </div>
+
+        <div class="pawline">
+          <svg class="cat cat-breathe" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 24 12.5 9.5 27 17.5"/>
+            <path d="M49 24 51.5 9.5 37 17.5"/>
+            <circle cx="32" cy="36" r="17.5"/>
+            <path d="M24.5 34.5c1.9-2.2 4.4-2.2 6.3 0"/>
+            <path d="M33.2 34.5c1.9-2.2 4.4-2.2 6.3 0"/>
+            <path d="M29.4 42.2c1.6 1.7 3.6 1.7 5.2 0"/>
+            <path d="M8 36.5h7M8.5 43l6.6-2M49 36.5h7M48.9 43l6.6 2"/>
+          </svg>
+          <p><b>냥이가 카드를 고를 준비가 됐어요!</b><br>마음에 끌리는 카드 한 장을 눌러보세요.</p>
+        </div>
+
+        <div class="spread" id="spread" role="group" aria-label="카드 다섯 장 중 한 장 고르기"></div>
+        <p class="spread-note" id="spread-note">카드는 다섯 장, 정답은 없어요. 손이 가는 쪽으로.</p>
+
+        <div class="reveal" id="one-reveal" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3장 심화 리딩 ============ -->
+  <section class="sec alt" id="three" aria-labelledby="three-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Deep Reading · 3 Cards</span>
+        <h2 id="three-title">3장으로 보는 <em>심화 리딩</em></h2>
+        <p class="lede">지나온 흐름은 무료로 먼저 확인해 보세요. 상대방 속마음과 현실 조언까지, 세 장을 이어서 정리해 드려요.</p>
+      </div>
+
+      <div class="panel">
+        <div class="testbar" id="testbar" hidden>
+          <span>🔓 테스트 미리보기 — 잠긴 2·3장까지 열려 있어요.</span>
+          <button type="button" id="testbar-off">잠금 다시 걸기</button>
+        </div>
+
+        <div class="deep-topic">
+          <span class="tp" id="deep-topic-pill">🍃 오늘의 마음</span>
+          <button type="button" id="deep-topic-change">주제 바꾸기</button>
+          <span class="tp" id="deep-ctx" hidden></span>
+        </div>
+
+        <div class="field" style="margin-top:0">
+          <label for="worry">지금 마음에 걸리는 고민을 한 줄로 적어보세요 <span style="font-weight:600;opacity:.75">(선택)</span></label>
+          <textarea id="worry" maxlength="80" rows="2" placeholder="예) 그 사람에게 다시 연락해도 될까요?"></textarea>
+          <div class="hint"><span>적지 않아도 괜찮아요. 마음에만 담아두세요.</span><span id="worry-count">0/80</span></div>
+        </div>
+
+        <div class="steps" id="steps" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+
+        <div class="three-grid" id="three-grid"></div>
+
+        <div class="actions" style="margin-top:0">
+          <button class="btn btn-primary btn-sm" id="draw-first" type="button">🐾 첫 장 무료로 뽑기</button>
+          <button class="btn btn-ghost btn-sm" id="deep-reset" type="button">처음부터</button>
+        </div>
+
+        <div id="deep-one" aria-live="polite"></div>
+
+        <div class="lockbox" id="deep-lock">
+          <div class="lockbox-head">
+            <span class="lk" aria-hidden="true">🔒</span>
+            <div>
+              <h3>2·3장은 심화 리딩에서 열려요</h3>
+              <p>첫 장에서 보인 흐름을 바탕으로, 남은 두 장을 1:1로 풀어 드려요.</p>
+            </div>
+          </div>
+          <ul class="perks">
+            <li><i>✦</i><div><b>1:1 맞춤 3장 해석</b><span>내가 적은 고민에 맞춰 세 장을 이어서 읽어요.</span></div></li>
+            <li><i>✦</i><div><b>재회·연락 타이밍 포인트</b><span>상대의 속마음과 지금 흐름에서 짚어 드려요.</span></div></li>
+            <li><i>✦</i><div><b>저장용 정리 리포트</b><span>한 장으로 정리된 리딩을 앱에 남겨 둘 수 있어요.</span></div></li>
+          </ul>
+          <div class="price">
+            <span class="now">오픈 특가 <b data-price>3,900원</b></span>
+            <s data-price-was>9,900원</s>
+            <span class="off" data-off>-60%</span>
+          </div>
+          <button class="btn btn-primary" id="open-order" type="button">💳 심화 리딩 신청하기 (3,900원)</button>
+          <p class="pay-note">신청서에 내 카드와 고민 요약이 함께 담겨요.</p>
+        </div>
+
+        <div id="deep-full" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 내 기록 ============ -->
+  <section class="sec" id="records" aria-labelledby="records-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">My Readings</span>
+        <h2 id="records-title">내 타로 <em>기록</em></h2>
+        <p class="lede">저장한 리딩은 이 기기의 이 앱 안에만 남아요. 언제든 다시 꺼내보고, 지울 수 있어요.</p>
+      </div>
+      <div class="rec-foot">
+        <span class="rec-count" id="rec-count">아직 저장한 리딩이 없어요</span>
+      </div>
+      <div id="rec-list" class="rec-list"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="brand">오늘의 냥모먼트 · <span>마음정리 타로</span></p>
+    <p class="tiny">타로는 재미와 마음 정리를 위한 리딩이에요. 중요한 결정은 언제나 스스로의 판단으로.</p>
+    <p><button class="unlock" id="unlock-toggle" type="button">🔓 미리보기(테스트용 잠금 해제)</button></p>
+  </div>
+</footer>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
+  <div class="sheet-box">
+    <div class="sheet-head">
+      <h3 id="sheet-title">복사할 내용</h3>
+      <button type="button" id="sheet-close">닫기</button>
+    </div>
+    <div class="sheet-body">
+      <p>아래 글을 길게 눌러 선택한 뒤 복사해 주세요.</p>
+      <div class="sheet-text" id="sheet-text" tabindex="0"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="order" role="dialog" aria-modal="true" aria-labelledby="order-title" aria-hidden="true">
+  <div class="modal-box" id="order-box" tabindex="-1">
+    <div class="modal-head">
+      <h3 id="order-title">3장 심화 리딩 신청</h3>
+      <button type="button" id="order-close">닫기</button>
+    </div>
+    <div class="modal-body">
+      <div class="order-price">
+        <span class="now">오픈 특가 <b data-price>3,900원</b></span>
+        <s data-price-was>9,900원</s>
+      </div>
+
+      <div class="mstep">
+        <div class="mnum"><i>1</i>내 카드·고민 요약</div>
+        <textarea class="summary-box" id="order-summary" readonly spellcheck="false" aria-label="신청 요약"></textarea>
+        <button class="btn btn-soft btn-sm" id="order-copy" type="button">📋 요약 펼쳐서 복사하기</button>
+      </div>
+
+      <div class="mstep">
+        <div class="mnum"><i>2</i>결제·신청</div>
+        <p class="mp" id="pay-slot-text">결제는 채널에서 안내드려요. 아래에 연락처를 남기면 순서대로 안내드릴게요.</p>
+        <a class="btn btn-primary" id="pay-link" href="#" target="_blank" rel="noopener" hidden>결제 페이지 열기</a>
+      </div>
+
+      <div class="mstep">
+        <div class="mnum"><i>3</i>연락처 남기기 <span class="opt">(선택)</span></div>
+        <div id="pre-form">
+          <div class="fld" id="fld-nick">
+            <label for="pre-nick">닉네임</label>
+            <input id="pre-nick" type="text" maxlength="20" autocomplete="nickname" placeholder="예) 냥모먼트">
+            <span class="err">닉네임을 적어 주세요.</span>
+          </div>
+          <div class="fld" id="fld-contact">
+            <label for="pre-contact">연락처</label>
+            <input id="pre-contact" type="text" maxlength="60" autocomplete="off" placeholder="카톡 ID · 전화번호 · 이메일 중 편한 것">
+            <span class="err">연락받을 곳을 적어 주세요.</span>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="pre-save" type="button">앱에 신청서 저장</button>
+          <p class="mp">저장한 신청서는 이 앱 안에만 남아요. 위 요약과 함께 채널로 보내 주시면 접수가 완료돼요.</p>
+        </div>
+        <div class="order-done" id="pre-done" hidden>
+          <b>✓ 신청서를 저장했어요</b>
+          <p><span id="pre-done-name"></span> · <span id="pre-done-contact"></span></p>
+          <p class="mp">위 요약을 함께 보내 주시면 접수가 완료돼요.</p>
+          <button class="btn btn-ghost btn-sm" id="pre-edit" type="button">수정하기</button>
+        </div>
+      </div>
+
+      <p class="modal-foot">타로는 재미와 마음 정리를 위한 리딩이에요. 결제 전 신청 내용을 꼭 확인해 주세요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== 데이터: 주제 · 카드 22장 ===== */
+const TOPICS = [
+  {id:'love',    label:'연애·썸',   emoji:'💕'},
+  {id:'reunion', label:'재회·연락', emoji:'🌙'},
+  {id:'work',    label:'일·진로',   emoji:'💼'},
+  {id:'mind',    label:'오늘의 마음', emoji:'🍃'}
+];
+
+const TAROT = [
+  {
+    ko:'바보', en:'The Fool', kw:'새로운 시작',
+    sym:'<circle cx="24" cy="14.5" r="5"/><path d="M24 40V24"/><path d="M24 30c-5 0-8.5-3-8.5-7.5 5 0 8.5 3 8.5 7.5Z"/><path d="M24 25.5c5 0 8.5-3 8.5-7.5-5 0-8.5 3-8.5 7.5Z"/>',
+    general:'아직 아무것도 정해지지 않은 상태가 곧 가능성이에요. 완벽한 준비보다 가벼운 첫걸음이 이 카드의 방식이에요.',
+    advice:'오늘은 딱 한 걸음만 떼어 보세요. 나머지는 걸으면서 알게 될 거예요.',
+    love:'마음에 이름을 붙이기 전의 설렘이에요. 잘 보이려 애쓰기보다 솔직한 한마디가 더 잘 닿아요.',
+    reunion:'예전의 답을 그대로 반복하지 말고, 처음 만난 그 마음으로 다시 시작해 보세요.',
+    work:'경험이 적어도 괜찮아요. 지금 필요한 건 확신보다 가벼운 시도예요.',
+    mind:'아무것도 정하지 못한 하루도 괜찮아요. 오늘은 바깥 공기를 한 번 크게 마셔 보세요.',
+    cat:'냥이는 고민보다 발이 먼저 나가요.'
+  },
+  {
+    ko:'마법사', en:'The Magician', kw:'의지와 시작',
+    sym:'<path d="M14 34 33 15"/><path d="M35 8c.7 4.5 2.5 6.3 7 7-4.5.7-6.3 2.5-7 7-.7-4.5-2.5-6.3-7-7 4.5-.7 6.3-2.5 7-7Z"/><path d="M10 40l4-4"/><path d="M12 24h4M30 38h4"/>',
+    general:'필요한 재료는 이미 당신 손 안에 있어요. 무엇을 먼저 쓸지 고르는 것만 남았어요.',
+    advice:'가장 작은 도구 하나를 골라, 오늘 한 번만 제대로 써 보세요.',
+    love:'마음만 있으면 시작할 수 있어요. 표현하지 않은 마음은 상대에게 닿지 않아요.',
+    reunion:'상대를 바꾸려 하기보다, 내가 먼저 다정하게 문을 두드려 보세요.',
+    work:'아이디어는 충분해요. 하나를 골라 끝까지 해 보는 것이 지금의 숙제예요.',
+    mind:'집중력이 생각보다 좋은 날이에요. 작은 일 하나만 끝내면 머리가 맑아져요.',
+    cat:'냥이는 장난감을 고르면 끝까지 놀아요.'
+  },
+  {
+    ko:'여사제', en:'The High Priestess', kw:'내면의 목소리',
+    sym:'<path d="M12 16c4-3 8-3 12 0 4-3 8-3 12 0v20c-4-3-8-3-12 0-4-3-8-3-12 0Z"/><path d="M24 16v20"/><path d="M17 23h3M17 28h3M28 23h3M28 28h3"/>',
+    general:'겉으로 드러난 것보다 마음속 목소리가 더 정확한 때예요. 서두르지 말고 조용히 들어보세요.',
+    advice:'오늘은 답을 만들지 말고, 마음에 남는 한 문장만 적어 두세요.',
+    love:'상대의 말보다 그 사람 앞에서의 내 마음을 먼저 살펴보세요. 답은 그쪽에 있어요.',
+    reunion:'연락을 보낼지 고민된다면 조금 더 기다려도 괜찮아요. 마음이 정리되면 타이밍이 보여요.',
+    work:'드러내지 않고 준비하기 좋은 때예요. 정확한 판단이 속도를 이겨요.',
+    mind:'말하지 않고 삼킨 것들이 있네요. 오늘은 그 마음을 혼자만 알아줘도 충분해요.',
+    cat:'냥이는 말없이 곁에 있어 주는 게 제일 커요.'
+  },
+  {
+    ko:'여황제', en:'The Empress', kw:'돌봄과 풍요',
+    sym:'<circle cx="24" cy="13" r="4"/><circle cx="33" cy="20" r="4"/><circle cx="30" cy="31" r="4"/><circle cx="18" cy="31" r="4"/><circle cx="15" cy="20" r="4"/><circle cx="24" cy="23" r="3.2"/>',
+    general:'돌보고 키우는 기운이 가득한 때예요. 나를 먼저 채우면 주변도 함께 채워져요.',
+    advice:'오늘은 나를 위한 작은 간식이나 따뜻한 차 한 잔을 챙겨 주세요.',
+    love:'좋아하는 마음이 자연스럽게 드러나는 시기예요. 꾸미지 않은 다정함이 제일 매력적이에요.',
+    reunion:'상대를 붙잡기보다 내 하루를 잘 돌보세요. 그 여유가 관계를 다시 부드럽게 해요.',
+    work:'성과보다 꾸준한 돌봄이 결과를 만들어요. 익숙한 일을 잘 가꿔 보세요.',
+    mind:'몸이 마음의 상태를 먼저 알려줘요. 잘 먹고 잘 자는 것이 오늘의 리딩이에요.',
+    cat:'냥이는 해 질 무렵 꼭 창가에서 햇살을 쬐어요.'
+  },
+  {
+    ko:'황제', en:'The Emperor', kw:'질서와 책임',
+    sym:'<path d="M12 33h24l-2.5-14-6.5 6-3-9-3 9-6.5-6Z"/><path d="M12 38h24"/>',
+    general:'감정보다 기준이 필요한 때예요. 선을 그어 두면 오히려 마음이 편해져요.',
+    advice:'미루던 일 하나에 시간을 딱 정해 두고, 그 안에서만 해 보세요.',
+    love:'관계의 규칙을 서로 확인해 보세요. 애매함이 길어지면 마음이 더 아파요.',
+    reunion:'다시 만나려면 서로의 선을 존중하는 약속이 먼저예요. 그게 없으면 반복돼요.',
+    work:'책임질 수 있는 만큼만 맡으세요. 그게 오래 가는 방법이에요.',
+    mind:'하루에 하나의 작은 규칙을 정해 보세요. 정돈된 책상처럼 마음도 정리돼요.',
+    cat:'냥이는 밥그릇 위치가 늘 같아야 안심해요.'
+  },
+  {
+    ko:'교황', en:'The Hierophant', kw:'배움과 신뢰',
+    sym:'<circle cx="17" cy="17" r="5"/><path d="M21 21 35 35"/><path d="M31 31l3 3"/><path d="M28 28l3 3"/><path d="M11 39h14"/>',
+    general:'혼자 결론 내리기보다 누군가의 경험을 빌려 보세요. 검증된 길이 지름길일 때예요.',
+    advice:'믿을 만한 사람 한 명에게 오늘 고민을 꺼내 놓아 보세요.',
+    love:'이 사람을 소개하고 싶은 마음이 드는지 스스로에게 물어보세요. 그게 진심의 기준이에요.',
+    reunion:'주변의 조언을 들을 때예요. 다만 결정은 두 사람이 해야 해요.',
+    work:'배우는 자세가 평가를 바꿔요. 모르는 걸 물어보는 게 가장 빠릅니다.',
+    mind:'익숙한 루틴이 마음을 지켜 줘요. 오늘은 하던 대로 해도 괜찮아요.',
+    cat:'냥이는 매일 같은 시간에 같은 자리에서 기다려요.'
+  },
+  {
+    ko:'연인', en:'The Lovers', kw:'선택과 연결',
+    sym:'<circle cx="19" cy="24" r="9"/><circle cx="29" cy="24" r="9"/>',
+    general:'마음이 향하는 곳이 이미 답이에요. 다만 선택에는 책임이 따라온다는 것도 함께 보세요.',
+    advice:'두 가지 중 하나를 고를 때, 1년 뒤의 나를 기준으로 골라 보세요.',
+    love:'서로를 알아가는 한가운데 있어요. 솔직한 대화 하나가 관계를 훨씬 가까이 만들어요.',
+    reunion:'마음이 남은 건지 미련인지 헷갈린다면, 그 차이를 먼저 정리해 보세요.',
+    work:'해야 할 일보다 하고 싶은 쪽을 보세요. 동기는 오래 갑니다.',
+    mind:'오늘은 좋아하는 것과 싫은 것을 하나씩 말해 보세요. 내가 누구인지 선명해져요.',
+    cat:'냥이도 좋아하는 자리는 스스로 골라요.'
+  },
+  {
+    ko:'전차', en:'The Chariot', kw:'통제와 전진',
+    sym:'<circle cx="24" cy="24" r="13"/><circle cx="24" cy="24" r="4"/><path d="M24 11v6M24 31v6M11 24h6M31 24h6M15 15l4 4M33 33l-4-4M33 15l-4 4M19 33l4-4"/>',
+    general:'감정이 앞서도 괜찮아요, 다만 고삐는 놓지 마세요. 속도보다 방향이 중요해요.',
+    advice:'오늘의 목표를 하나 적고, 멈추지 말고 거기까지 가 보세요.',
+    love:'밀어붙이면 멀어져요. 대신 내 마음을 분명하게 말하는 용기가 필요해요.',
+    reunion:'먼저 연락할 결심이 섰다면 자존심은 잠시 내려놓아도 괜찮아요. 단 조건은 명확히 하세요.',
+    work:'에너지는 충분해요. 중간 점검 없이 달리면 방향을 잃어요.',
+    mind:'몸을 움직이면 생각이 정리돼요. 걷기만 해도 달라져요.',
+    cat:'냥이는 장애물 위를 아주 조용히 넘어요.'
+  },
+  {
+    ko:'힘', en:'Strength', kw:'부드러운 용기',
+    sym:'<path d="M13 24c0-4.4 4.4-6.4 7.8-3.4L24 23l3.2-2.4C30.6 17.6 35 19.6 35 24s-4.4 6.4-7.8 3.4L24 25l-3.2 2.4C17.4 30.4 13 28.4 13 24Z"/>',
+    general:'세게 버티는 게 아니라 부드럽게 오래 견디는 힘이에요. 당신은 생각보다 단단해요.',
+    advice:'오늘 화가 나는 일이 있어도 한 번만 숨을 골라 보세요. 그게 용기예요.',
+    love:'상대를 바꾸려는 마음을 내려놓으면, 더 편하게 가까워져요.',
+    reunion:'기다리는 것도 용기예요. 조급함을 내려놓으면 흐름이 부드러워져요.',
+    work:'무리하지 마세요. 꾸준함이 재능을 이깁니다.',
+    mind:'스스로에게 화내지 마세요. 잘하고 있어요.',
+    cat:'냥이는 화가 나도 이불만 살짝 물어요.'
+  },
+  {
+    ko:'은둔자', en:'The Hermit', kw:'잠시 멈추기',
+    sym:'<path d="M24 11v3"/><rect x="15" y="17" width="18" height="20" rx="4"/><circle cx="24" cy="27" r="3.4"/><path d="M20 37v3M28 37v3"/>',
+    general:'사람들 사이에서 잠깐 빠져나오는 것이 도움이 되는 때예요. 혼자 있는 시간이 답을 만들어요.',
+    advice:'오늘 30분만 아무 화면도 보지 말고 앉아 있어 보세요.',
+    love:'상대보다 내 상태를 먼저 살펴보세요. 지금은 마음의 충전이 필요해요.',
+    reunion:'서두르지 않아도 괜찮아요. 조용한 시간이 지나면 무엇이 진짜인지 알게 돼요.',
+    work:'혼자 집중하는 시간이 큰 성과를 만들어요. 방해를 잠시 꺼 두세요.',
+    mind:'오늘은 쉬는 게 일이에요. 아무것도 안 한 하루도 쓸모가 있어요.',
+    cat:'냥이는 캣타워 꼭대기에서 세상을 내려다봐요.'
+  },
+  {
+    ko:'운명의 수레바퀴', en:'Wheel of Fortune', kw:'흐르는 흐름',
+    sym:'<circle cx="24" cy="24" r="13"/><circle cx="24" cy="24" r="6"/><path d="M24 11v6M24 31v6M11 24h6M31 24h6"/>',
+    general:'지금의 정체는 영원하지 않아요. 바퀴가 돌 듯 상황도 다시 움직입니다.',
+    advice:'바꾸려 애쓰지 말고, 오늘 들어온 변화 하나를 그냥 받아들여 보세요.',
+    love:'우연처럼 보이는 일이 관계를 움직여요. 연락이 온다면 가볍게 답해 보세요.',
+    reunion:'타이밍이 다시 올 수 있어요. 다만 기다리는 동안 내 하루도 돌아가야 해요.',
+    work:'흐름이 바뀌는 지점이에요. 새로운 제안이 오면 일단 열어 보세요.',
+    mind:'좋은 날과 나쁜 날이 번갈아 오는 게 정상이에요. 오늘은 오늘만 보세요.',
+    cat:'냥이는 돌아가는 장난감을 그냥 바라봐요.'
+  },
+  {
+    ko:'정의', en:'Justice', kw:'균형과 솔직함',
+    sym:'<path d="M24 11v26M13 17h22"/><path d="M13 17l-5 9h10Z"/><path d="M35 17l-5 9h10Z"/><path d="M18 38h12"/>',
+    general:'감정과 사실 중 어디에 서 있는지 물어보는 카드예요. 솔직함이 결국 편해요.',
+    advice:'오늘 하나만, 미루고 있던 사실을 인정해 보세요.',
+    love:'한쪽만 애쓰는 관계라면 그 균형을 이야기해 봐야 해요.',
+    reunion:'서로에게 무엇이 문제였는지 솔직하게 말할 수 있을 때 다시 만나는 의미가 있어요.',
+    work:'성과와 노력의 균형을 점검하세요. 억울함은 말해야 정리돼요.',
+    mind:'스스로에게 공정해지세요. 남에게 하는 만큼 나에게도 관대해도 돼요.',
+    cat:'냥이는 불편하면 바로 자리를 옮겨요.'
+  },
+  {
+    ko:'매달린 사람', en:'The Hanged Man', kw:'시점 바꾸기',
+    sym:'<path d="M24 9v6M24 15v24"/><path d="M12 15h24"/><path d="M16 39h16"/><path d="M24 27c3 2 4 5 0 7-4-2-3-5 0-7Z"/>',
+    general:'멈춰 있는 것처럼 보여도, 지금은 보는 방향을 바꾸는 시간이에요.',
+    advice:'문제를 거꾸로 한 번만 생각해 보세요. 안 보이던 게 보여요.',
+    love:'상대의 입장에서 한 번만 상상해 보세요. 마음이 조금 가벼워져요.',
+    reunion:'기다림 자체가 의미 있을 수 있어요. 다만 제자리인지 스스로 확인해 보세요.',
+    work:'억지로 밀지 말고 한 템포 쉬어 가세요. 그 사이에 답이 보여요.',
+    mind:'오늘은 결정을 미뤄도 괜찮아요. 대신 완전히 내려놓고 쉬어 보세요.',
+    cat:'냥이는 거꾸로 매달려도 아무렇지 않아요.'
+  },
+  {
+    ko:'죽음', en:'Death', kw:'끝과 새 시작',
+    sym:'<path d="M24 24c-6-8-16-8-14 0 1 5 8 6 14 0Z"/><path d="M24 24c6-8 16-8 14 0-1 5-8 6-14 0Z"/><path d="M24 21v9"/><path d="M20 20l-3-3M28 20l3-3"/>',
+    general:'무섭게 들리지만 이 카드는 끝맺음이에요. 비워야 새것이 들어옵니다.',
+    advice:'정들었지만 나를 지치게 하는 것 하나를 오늘 정리해 보세요.',
+    love:'끝낼 것은 끝내야 다음이 시작돼요. 지금은 애매함을 놓아줄 때예요.',
+    reunion:'예전 그대로로 돌아가려는 마음이라면 접어 두세요. 새 모습으로 다시 만나야 해요.',
+    work:'지나온 방식을 정리할 때예요. 버리는 결단이 성장을 만듭니다.',
+    mind:'오늘 하나를 버려 보세요. 마음에 빈자리가 생기면 숨이 쉬어져요.',
+    cat:'냥이는 잠든 장난감은 미련 없이 두고 나와요.'
+  },
+  {
+    ko:'절제', en:'Temperance', kw:'조율',
+    sym:'<path d="M14 14h10l-1.5 10a3.5 3.5 0 0 1-7 0Z"/><path d="M28 24h10l-1.5 10a3.5 3.5 0 0 1-7 0Z"/><path d="M19 30c0 5 4 7 8 7"/>',
+    general:'양보다 균형이에요. 조금씩 섞어 가며 나만의 온도를 찾아가세요.',
+    advice:'오늘은 과하지 않게, 부족하지도 않게 딱 중간을 해 보세요.',
+    love:'빠르게 가까워지기보다 천천히 맞춰 가는 게 오래가요.',
+    reunion:'감정이 가라앉을 때까지 기다린 뒤, 차분한 말로 시작하세요.',
+    work:'일과 쉼의 경계에 선이 필요해요. 야근보다 효율이 남습니다.',
+    mind:'자극을 조금 줄여보세요. 조용함이 마음을 되돌려 놓아요.',
+    cat:'냥이는 물을 아주 천천히 핥아 마셔요.'
+  },
+  {
+    ko:'악마', en:'The Devil', kw:'집착 알아보기',
+    sym:'<path d="M18.5 26.5a6 6 0 0 1 0-8.5l4-4a6 6 0 0 1 8.5 0"/><path d="M29.5 21.5a6 6 0 0 1 0 8.5l-4 4a6 6 0 0 1-8.5 0"/><path d="M21 27l6-6"/>',
+    general:'습관처럼 붙잡고 있는 것이 있네요. 나쁜 게 아니라, 내가 붙잡고 있다는 걸 알아채는 게 시작이에요.',
+    advice:'오늘 한 번만, 그 습관을 못 하는 나를 상상해 보세요. 생각보다 괜찮아요.',
+    love:'좋아하는 마음과 의존을 구분해 보세요. 편안하지 않다면 살펴야 해요.',
+    reunion:'다시 만나고 싶은 이유가 사랑인지 익숙함인지 물어보세요.',
+    work:'보상이 두려움에서 오는지 확인하세요. 즐거움 없는 성과는 오래 못 갑니다.',
+    mind:'오늘 스크롤이나 단것을 하나만 덜어 보세요. 작은 자유가 생겨요.',
+    cat:'냥이는 어지간해선 애정을 참지 않아요.'
+  },
+  {
+    ko:'탑', en:'The Tower', kw:'무너짐과 정리',
+    sym:'<path d="M18 38V19l6-6 6 6v19"/><path d="M15 38h18"/><path d="M24 13V7"/><path d="M20 7h8"/><path d="M24 22l-3 4h5l-2 4"/>',
+    general:'기대가 깨지는 일이 있어도, 무너진 자리는 원래 틀어져 있었어요. 이제 다시 쌓으면 됩니다.',
+    advice:'오늘 예상과 다른 일이 생긴다면 화내기보다 무엇이 벗겨졌는지 보세요.',
+    love:'괜찮은 척을 그만해도 될 때예요. 솔직한 말이 관계를 다시 세워요.',
+    reunion:'다시 만났다가 또 무너질 반복인지 아닌지, 냉정하게 보세요.',
+    work:'계획이 흔들려도 실력은 남아요. 다시 짜면 됩니다.',
+    mind:'하루가 엉망이었다면 오늘은 그것만으로 충분해요. 내일 다시 하면 돼요.',
+    cat:'냥이는 넘어진 화분을 보면 다시 물어요.'
+  },
+  {
+    ko:'별', en:'The Star', kw:'회복과 소망',
+    sym:'<path d="M24 7c1.3 8.5 4.2 11.4 12.7 12.7-8.5 1.3-11.4 4.2-12.7 12.7-1.3-8.5-4.2-11.4-12.7-12.7C19.8 18.4 22.7 15.5 24 7Z"/><path d="M35 33c.5 3.2 1.6 4.3 4.8 4.8-3.2.5-4.3 1.6-4.8 4.8-.5-3.2-1.6-4.3-4.8-4.8 3.2-.5 4.3-1.6 4.8-4.8Z"/>',
+    general:'어둠이 지나고 조금씩 빛이 돌아오는 때예요. 아주 작은 기대가 다시 생깁니다.',
+    advice:'오늘 밤, 가장 바라는 것 하나를 종이에 적어 보세요.',
+    love:'아직은 천천히 흐르는 시기지만, 마음이 맞으면 멀지 않아요.',
+    reunion:'기다림 끝에 반가운 연락이 올 수 있어요. 다만 조급해하지 마세요.',
+    work:'실력이 드러나기 시작해요. 꾸준히 해 온 만큼 인정받습니다.',
+    mind:'오늘은 스스로를 믿어도 되는 날이에요. 조금씩 나아지고 있어요.',
+    cat:'냥이는 밤이 되면 별을 오래 바라봐요.'
+  },
+  {
+    ko:'달', en:'The Moon', kw:'흔들리는 마음',
+    sym:'<path d="M31 11a13 13 0 1 0 0 26 15 15 0 0 1 0-26Z"/><circle cx="17" cy="19" r="1.2"/><circle cx="13" cy="30" r="1.2"/><path d="M9 38h6M33 38h6"/>',
+    general:'안개 낀 밤처럼 흐릿한 시기예요. 사실과 낙담을 구분하는 것이 필요해요.',
+    advice:'지금 느끼는 불안을 사실인 것과 상상인 것으로 나눠서 적어 보세요.',
+    love:'혼자 해석하며 불안해하지 말고, 한 번 직접 물어보세요.',
+    reunion:'연락이 온다 해도 때는 천천히 가세요. 서두르면 흐릿함이 커져요.',
+    work:'정보가 부족해요. 완벽히 안다고 넘겨짚지 마세요.',
+    mind:'불편한 마음이 밤에 커지면 적어 두고 아침에 다시 보세요. 대부분 작아져 있어요.',
+    cat:'냥이는 어두우면 발소리도 조용해져요.'
+  },
+  {
+    ko:'태양', en:'The Sun', kw:'따뜻한 드러남',
+    sym:'<circle cx="24" cy="24" r="8"/><path d="M24 7v5M24 36v5M7 24h5M36 24h5M12 12l3.5 3.5M32.5 32.5 36 36M36 12l-3.5 3.5M15.5 32.5 12 36"/>',
+    general:'숨기고 있던 좋은 것이 드러나는 때예요. 표현할수록 더 커집니다.',
+    advice:'오늘 고마웠던 사람에게 짧게라도 인사를 보내 보세요.',
+    love:'솔직하게 표현해도 좋은 날이에요. 웃는 얼굴이 제일 잘 통합니다.',
+    reunion:'따뜻한 마음으로 먼저 다가가 보세요. 결과보다 분위기가 좋아요.',
+    work:'성과를 조용히 나누면 더 커져요. 자랑이 아니라 공유로 하세요.',
+    mind:'오늘은 웃는 일을 하나 만들어 보세요. 기분은 선택될 때도 있어요.',
+    cat:'냥이는 따뜻한 햇살 속에서 세상 편한 표정을 지어요.'
+  },
+  {
+    ko:'심판', en:'Judgement', kw:'다시 불려짐',
+    sym:'<path d="M24 11a10 10 0 0 1 10 10v8l4 4H10l4-4v-8a10 10 0 0 1 10-10Z"/><path d="M24 34v3.5a2.5 2.5 0 0 0 5 0"/><path d="M24 7v2"/>',
+    general:'한때 놓아둔 것을 다시 해 볼 기회가 와요. 부끄러움보다 가능성이 커요.',
+    advice:'미뤄둔 연락이나 지원 하나를 오늘 다시 열어 보세요.',
+    love:'지나온 일이 괜히 떠오르는 게 아니라면, 한 번 정리하고 새로 시작할 때예요.',
+    reunion:'오래된 인연이 다시 이어질 수 있어요. 다만 그때보다 성숙해진 나로 만나세요.',
+    work:'재도전이 유리한 때예요. 해 본 일이 다시 힘이 됩니다.',
+    mind:'오늘, 예전의 나에게 잘했다고 말해 주세요. 그게 마음 정리입니다.',
+    cat:'냥이는 한 번 놓친 자리도 다시 한 번 봐요.'
+  },
+  {
+    ko:'세계', en:'The World', kw:'매듭과 완성',
+    sym:'<circle cx="24" cy="24" r="12.5"/><ellipse cx="24" cy="11" rx="4" ry="2.8"/><ellipse cx="24" cy="37" rx="4" ry="2.8"/><ellipse cx="11" cy="24" rx="2.8" ry="4"/><ellipse cx="37" cy="24" rx="2.8" ry="4"/><path d="M20 24l3 3 6-6"/>',
+    general:'한 사이클이 매듭지어지는 때예요. 끝을 잘 맺으면 다음이 훨씬 가벼워집니다.',
+    advice:'지금 진행 중인 일 하나를 오늘 깔끔하게 마무리해 보세요.',
+    love:'관계가 편안하게 정리되어 갑니다. 지금의 안정을 신뢰해도 좋아요.',
+    reunion:'마음속 정리가 끝나면, 연락 여부와 상관없이 편안해집니다.',
+    work:'한 단계가 마무리돼요. 정산하고 잠깐 쉬어 가세요.',
+    mind:'오늘 한 가지를 끝냈다면 충분히 잘한 날이에요. 스스로에게 박수.',
+    cat:'냥이는 잠자리에서 몸을 고르게 정리해요.'
+  }
+];
+/* ===== 앱 ===== */
+(function(){
+  'use strict';
+
+  const $  = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 저장소 ---------- */
+  const NS = 'nyangtarot.v1.';
+  const RK = 'rec.';
+  const store = {
+    get(k){ try { return localStorage.getItem(NS + k); } catch(e){ return null; } },
+    set(k,v){ try { localStorage.setItem(NS + k, v); return true; } catch(e){ return false; } },
+    del(k){ try { localStorage.removeItem(NS + k); } catch(e){} },
+    keys(){
+      const out = [];
+      try {
+        for (let i = 0; i < localStorage.length; i++){
+          const k = localStorage.key(i);
+          if (k && k.indexOf(NS) === 0) out.push(k.slice(NS.length));
+        }
+      } catch(e){}
+      return out;
+    }
+  };
+
+  /* ---------- 공통 조각 ---------- */
+  const PAW = '<svg class="paw" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="7" cy="9" r="2.1"/><circle cx="12" cy="7.4" r="2.1"/><circle cx="17" cy="9" r="2.1"/><path d="M12 12.4c2.7 0 4.9 1.9 4.9 4 0 1.7-1.8 2.7-4.9 2.7s-4.9-1-4.9-2.7c0-2.1 2.2-4 4.9-4Z"/></svg>';
+
+  const CAT_FACE = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 24 12.5 9.5 27 17.5"/><path d="M49 24 51.5 9.5 37 17.5"/><circle cx="32" cy="36" r="17.5"/><path d="M24.5 34.5c1.9-2.2 4.4-2.2 6.3 0"/><path d="M33.2 34.5c1.9-2.2 4.4-2.2 6.3 0"/><path d="M29.4 42.2c1.6 1.7 3.6 1.7 5.2 0"/><path d="M8 36.5h7M8.5 43l6.6-2M49 36.5h7M48.9 43l6.6 2"/></svg>';
+
+  const TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.6h6V7M6.5 7l.9 12.2a1.8 1.8 0 0 0 1.8 1.7h7.6a1.8 1.8 0 0 0 1.8-1.7L19.5 7"/><path d="M10 11v6M14 11v6"/></svg>';
+  const DEL_LABEL = TRASH + '<span>삭제</span>';
+
+  const STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1.3 6.4 3.3 8.4 9.7 9.7-6.4 1.3-8.4 3.3-9.7 9.7-1.3-6.4-3.3-8.4-9.7-9.7C8.7 10.4 10.7 8.4 12 2Z"/></svg>';
+
+  const esc = (s) => String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+
+  const symSVG = (c) => '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + c.sym + '</svg>';
+
+  const fmtLong = (d) => new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',weekday:'long'}).format(d);
+  const fmtWhen = (d) => new Intl.DateTimeFormat('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(d);
+
+  const topicOf = (id) => TOPICS.find(t => t.id === id) || TOPICS[3];
+
+  function shuffle(arr){
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* ---------- 토스트 ---------- */
+  const toastEl = $('#toast');
+  let toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('on'), 2400);
+  }
+
+  /* ---------- 복사 · 결과 시트 ---------- */
+  const sheetEl = $('#sheet');
+  const sheetText = $('#sheet-text');
+
+  function openSheet(text){
+    if (!sheetEl || !sheetText) return;
+    sheetText.textContent = text;
+    sheetEl.classList.add('on');
+    sheetEl.setAttribute('aria-hidden','false');
+  }
+
+  function closeSheet(){
+    if (!sheetEl) return;
+    sheetEl.classList.remove('on');
+    sheetEl.setAttribute('aria-hidden','true');
+  }
+
+  if (sheetEl){
+    sheetEl.addEventListener('click', function(e){
+      if (e.target === sheetEl) closeSheet();
+    });
+    const closeBtn = $('#sheet-close');
+    if (closeBtn) closeBtn.addEventListener('click', closeSheet);
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && sheetEl.classList.contains('on')) closeSheet();
+    });
+  }
+
+  function copyText(text){
+    // 이 화면에서는 시스템 복사를 쓸 수 없어, 길게 눌러 복사할 수 있는 시트로 보여 줘요.
+    openSheet(text);
+    toast('복사할 내용을 열었어요. 길게 눌러 복사해 주세요.');
+  }
+
+  /* ---------- 오늘의 냥타로 ---------- */
+  const state = {
+    topic: 'love',
+    spread: [],
+    picked: -1,
+    reading: null,
+    src: ''
+  };
+
+  const spreadEl = $('#spread');
+  const noteEl = $('#spread-note');
+  const oneReveal = $('#one-reveal');
+  const NOTE_DEFAULT = noteEl.textContent;
+
+  function dealSpread(){
+    state.spread = shuffle(TAROT).slice(0, 5);
+    state.picked = -1;
+    state.reading = null;
+    spreadEl.innerHTML = state.spread.map((c, i) =>
+      '<button class="tcard" type="button" data-i="' + i + '" aria-label="' + (i + 1) + '번째 카드, 뒤집어서 보기">' +
+        '<span class="in">' +
+          '<span class="face back"><span class="corner tl">✦</span>' + PAW + '<span class="corner br">✦</span></span>' +
+          '<span class="face front">' + symSVG(c) + '<span class="nm">' + esc(c.ko) + '</span></span>' +
+        '</span>' +
+      '</button>'
+    ).join('');
+    oneReveal.classList.remove('show');
+    oneReveal.innerHTML = '';
+    noteEl.textContent = NOTE_DEFAULT;
+  }
+
+  function resetOneReading(){
+    dealSpread();
+  }
+
+  spreadEl.addEventListener('click', function(e){
+    const btn = e.target.closest ? e.target.closest('.tcard') : null;
+    if (!btn || !spreadEl.contains(btn)) return;
+    if (state.picked >= 0){
+      toast('이미 카드를 골랐어요. 다시 뽑기로 새로 시작할 수 있어요.');
+      return;
+    }
+    const i = Number(btn.dataset.i);
+    if (isNaN(i) || !state.spread[i]) return;
+    pickCard(i);
+  });
+
+  function pickCard(i){
+    state.picked = i;
+    const card = state.spread[i];
+    state.reading = { card: card, topic: state.topic, at: Date.now() };
+
+    $$('.tcard', spreadEl).forEach(function(el, idx){
+      if (idx === i){
+        el.classList.add('picked');
+        el.setAttribute('aria-label', card.ko + ' 카드가 나왔어요');
+      } else {
+        el.classList.add('dimmed');
+        el.disabled = true;
+      }
+    });
+
+    noteEl.textContent = '카드를 뒤집었어요. 아래에서 냥이의 리딩을 읽어보세요.';
+    setTimeout(renderOne, reduceMotion ? 0 : 470);
+  }
+
+  function renderOne(){
+    const r = state.reading;
+    if (!r) return;
+    const card = r.card;
+    const t = topicOf(r.topic);
+    oneReveal.innerHTML =
+      '<div class="reading">' +
+        '<div class="r-head">' +
+          '<span class="r-sym">' + symSVG(card) + '</span>' +
+          '<div class="r-title">' +
+            '<h3>' + esc(card.ko) + '</h3>' +
+            '<div class="en">' + esc(card.en) + '</div>' +
+            '<span class="kw">✦ ' + esc(card.kw) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<p class="r-meta">' + t.emoji + ' ' + esc(t.label) + ' · ' + fmtLong(new Date(r.at)) + '</p>' +
+        '<p class="r-text">' + esc(card[r.topic]) + '</p>' +
+        '<div class="catline">' + CAT_FACE + '<p><b>냥이의 한마디</b>' + esc(card.cat) + '</p></div>' +
+        bridgeHTML(card, t) +
+        '<div class="r-actions">' +
+          '<button class="btn btn-primary btn-sm" id="save-one" type="button">💾 내 기록에 저장</button>' +
+          '<button class="btn btn-ghost btn-sm" id="copy-one" type="button">결과 복사하기</button>' +
+          '<button class="btn btn-ghost btn-sm" id="again-one" type="button">다른 카드 뽑기</button>' +
+        '</div>' +
+      '</div>';
+    oneReveal.classList.add('show');
+
+    $('#save-one').addEventListener('click', function(){
+      if (this.dataset.done) { toast('이미 저장한 리딩이에요.'); return; }
+      const ok = saveRecord({
+        type: 'one',
+        topic: r.topic,
+        topicLabel: t.label,
+        question: '',
+        cards: [{ ko: card.ko, en: card.en, kw: card.kw }],
+        text: card[r.topic],
+        cat: card.cat,
+        at: r.at
+      });
+      if (ok){
+        this.dataset.done = '1';
+        this.disabled = true;
+        this.textContent = '✓ 내 기록에 저장됨';
+        toast('내 기록에 담아두었어요 🐾');
+      } else {
+        toast('저장 공간이 부족해 저장하지 못했어요.');
+      }
+    });
+
+    $('#copy-one').addEventListener('click', function(){
+      copyText(onePlain(card, t, r.at));
+    });
+
+    $('#again-one').addEventListener('click', function(){
+      resetOneReading();
+      const top = $('#nyang');
+      if (top) top.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    });
+  }
+
+  function onePlain(card, t, at){
+    return '🔮 오늘의 냥타로\n' +
+      card.ko + ' (' + card.en + ') · ' + card.kw + '\n' +
+      '주제: ' + t.label + ' · ' + fmtLong(new Date(at)) + '\n\n' +
+      card[t.id] + '\n\n' +
+      '🐱 냥이의 한마디: ' + card.cat + '\n' +
+      '— 마음정리 타로';
+  }
+
+  function bridgeHTML(card, t){
+    return '<aside class="bridge">' +
+      '<div class="bridge-head">' +
+        '<span class="bridge-moon" aria-hidden="true">🌙</span>' +
+        '<div>' +
+          '<h3>한 장만으로는 아직 마음이 남아 있나요?</h3>' +
+          '<p>지금 나온 <b>‘' + esc(card.ko) + '’</b> 카드를 바탕으로, 상대방 속마음·흐름·현실 조언까지 짚어주는 <b>3장 심화 리딩</b>을 받아볼 수 있어요.</p>' +
+        '</div>' +
+      '</div>' +
+      '<button class="btn btn-primary" type="button" data-bridge="' + esc(card.ko) + '">🔮 3장 심화 리딩 보기</button>' +
+      '<p class="bridge-note">첫 장은 무료로 미리 볼 수 있어요 · 오픈 특가 ' + won(CONFIG.PRICE) + '</p>' +
+    '</aside>';
+  }
+
+  /* ---------- 주제 칩 ---------- */
+  const chipWrap = $('#topic-chips');
+  chipWrap.addEventListener('click', function(e){
+    const b = e.target.closest ? e.target.closest('.chip') : null;
+    if (!b) return;
+    const id = b.dataset.topic;
+    if (!id || id === state.topic) return;
+    state.topic = id;
+    $$('.chip', chipWrap).forEach(function(c){
+      c.setAttribute('aria-pressed', c === b ? 'true' : 'false');
+    });
+    resetOneReading();
+    renderDeepTopic();
+    renderDeep();
+  });
+
+  /* ---------- 3장 심화 리딩 ---------- */
+  const CONFIG = {
+    // 결제·신청 링크를 넣으면 모달에 '결제 페이지 열기' 버튼이 생겨요. (예: 카카오 오픈채팅, 토스, 구글폼)
+    PAYMENT_URL: '',
+    PRICE: 3900,
+    PRICE_WAS: 9900
+  };
+  const won = function(n){ return Number(n).toLocaleString('ko-KR') + '원'; };
+
+  const gridEl = $('#three-grid');
+  const stepsEl = $('#steps');
+  const deepOneEl = $('#deep-one');
+  const deepLockEl = $('#deep-lock');
+  const deepFullEl = $('#deep-full');
+  const worryEl = $('#worry');
+  const worryCount = $('#worry-count');
+  const drawFirstBtn = $('#draw-first');
+  const deepResetBtn = $('#deep-reset');
+  const deepTopicPill = $('#deep-topic-pill');
+  const deepCtxEl = $('#deep-ctx');
+  const deepTopicChange = $('#deep-topic-change');
+  const testbar = $('#testbar');
+  const testbarOff = $('#testbar-off');
+  const unlockBtn = $('#unlock-toggle');
+
+  const orderEl = $('#order');
+  const orderBox = $('#order-box');
+  const orderSummary = $('#order-summary');
+  const payLink = $('#pay-link');
+  const paySlotText = $('#pay-slot-text');
+  const preForm = $('#pre-form');
+  const preDone = $('#pre-done');
+  const nickEl = $('#pre-nick');
+  const contactEl = $('#pre-contact');
+
+  const deep = { cards: [], ctx: '', saved: false, unlocked: false };
+  const UNLOCK_KEY = 'test.unlock';
+  const PRE = { nick: 'pre.nick', contact: 'pre.contact', at: 'pre.at', summary: 'pre.summary' };
+
+  function pos2Label(){
+    return (state.topic === 'love' || state.topic === 'reunion') ? '상대방 속마음' : '지금의 핵심';
+  }
+
+  function renderDeepTopic(){
+    const t = topicOf(state.topic);
+    if (deepTopicPill) deepTopicPill.textContent = t.emoji + ' ' + t.label;
+    if (!deepCtxEl) return;
+    if (deep.ctx){
+      deepCtxEl.hidden = false;
+      deepCtxEl.textContent = '🎴 ‘' + deep.ctx + '’ 카드에서 이어서';
+    } else {
+      deepCtxEl.hidden = true;
+      deepCtxEl.textContent = '';
+    }
+  }
+
+  function renderSlots(){
+    const cards = deep.cards;
+    const pos = [
+      { n: 1, label: '지나온 흐름', free: true },
+      { n: 2, label: pos2Label(), free: false },
+      { n: 3, label: '현실 조언', free: false }
+    ];
+    gridEl.innerHTML = pos.map(function(p, i){
+      const c = cards[i];
+      const open = !!c && (p.free || deep.unlocked);
+      let body;
+      if (open){
+        body = '<div class="mini">' + symSVG(c) + '<span class="mnm">' + esc(c.ko) + '</span></div>' +
+          '<span class="mkw">' + esc(c.kw) + '</span>';
+      } else if (p.free){
+        body = '<div class="mini"><span class="qmark">?</span></div>' +
+          '<span class="mkw">무료로 먼저 볼 수 있어요</span>';
+      } else {
+        body = '<div class="mini locked" aria-hidden="true"><span class="blur"></span><span class="lockb">🔒</span></div>' +
+          '<span class="mkw">심화 리딩에서 열려요</span>';
+      }
+      return '<div class="slot' + (open ? ' filled' : '') + '">' +
+        '<span class="pos"><i>' + p.n + '</i>' + p.label + '</span>' + body +
+      '</div>';
+    }).join('');
+
+    const n = (cards[0] ? 1 : 0) + (deep.unlocked ? 2 : 0);
+    $$('span', stepsEl).forEach(function(s, i){
+      s.classList.toggle('on', i < Math.max(1, n));
+    });
+
+    drawFirstBtn.textContent = cards[0] ? '🐾 첫 장 다시 뽑기' : '🐾 첫 장 무료로 뽑기';
+  }
+
+  function renderDeepOne(){
+    const c = deep.cards[0];
+    if (!c){ deepOneEl.innerHTML = ''; return; }
+    const t = topicOf(state.topic);
+    deepOneEl.innerHTML =
+      '<div class="note">' +
+        '<h3>' + STAR + '1장 프리뷰 · 지나온 흐름</h3>' +
+        '<div class="dblock">' +
+          '<div class="dhead">' +
+            '<span class="dsym">' + symSVG(c) + '</span>' +
+            '<div><b>' + esc(c.ko) + '</b><span>' + esc(c.en) + ' · ' + esc(c.kw) + '</span></div>' +
+          '</div>' +
+          '<p>' + esc(c.general) + '</p>' +
+          '<p class="dsub">' + t.emoji + ' ' + esc(t.label) + ' 고민으로 읽으면 — ' + esc(c[t.id]) + '</p>' +
+        '</div>' +
+        '<p class="dtease">여기까지가 첫 장이에요. 다음 두 장에서는 이 흐름이 어디로 향하는지, 지금 바로 해볼 수 있는 일을 이어서 볼 수 있어요. 🌙</p>' +
+      '</div>';
+  }
+
+  function dblockHTML(n, label, card, text){
+    return '<div class="dblock">' +
+      '<div class="dhead">' +
+        '<span class="dsym">' + symSVG(card) + '</span>' +
+        '<div><b>' + n + ' · ' + esc(label) + ' — ' + esc(card.ko) + '</b>' +
+          '<span>' + esc(card.en) + ' · ' + esc(card.kw) + '</span></div>' +
+      '</div>' +
+      '<p>' + esc(text) + '</p>' +
+    '</div>';
+  }
+
+  function ensureCards(){
+    if (!deep.cards[0]) return;
+    const used = deep.cards.map(function(c){ return c.en; });
+    while (deep.cards.length < 3){
+      const pool = TAROT.filter(function(c){ return used.indexOf(c.en) === -1; });
+      const c = pool[Math.floor(Math.random() * pool.length)] || TAROT[0];
+      used.push(c.en);
+      deep.cards.push(c);
+    }
+  }
+
+  function renderFull(){
+    if (!deep.unlocked){ deepFullEl.innerHTML = ''; return; }
+    ensureCards();
+    const cards = deep.cards;
+    if (cards.length < 3){ deepFullEl.innerHTML = ''; return; }
+    const a = cards[0], b = cards[1], c = cards[2];
+    const t = topicOf(state.topic);
+    const q = (worryEl.value || '').trim();
+    deepFullEl.innerHTML =
+      '<div class="note">' +
+        '<h3>' + STAR + '3장 심화 리딩 리포트</h3>' +
+        '<p class="dq">' + (q ? '‘' + esc(q) + '’' : '지금의 마음') + ' — 세 장이 이렇게 이어져요.</p>' +
+        dblockHTML(1, '지나온 흐름', a, a.general) +
+        dblockHTML(2, pos2Label(), b, b[t.id]) +
+        dblockHTML(3, '현실 조언 · 행동 가이드', c, c.advice) +
+        '<p class="dsum"><b>한 줄 정리</b>' + esc(a.kw) + ' → ' + esc(b.kw) + ' → ' + esc(c.kw) + '. ' + esc(c.advice) + '</p>' +
+      '</div>' +
+      '<div class="catline">' + CAT_FACE + '<p><b>냥이의 한마디</b>' + esc(c.cat) + '</p></div>' +
+      '<div class="r-actions">' +
+        '<button class="btn btn-primary btn-sm" id="save-deep" type="button">💾 리포트 저장</button>' +
+        '<button class="btn btn-ghost btn-sm" id="copy-deep" type="button">리포트 복사하기</button>' +
+      '</div>';
+
+    const saveBtn = $('#save-deep');
+    if (saveBtn) saveBtn.addEventListener('click', function(){
+      if (deep.saved){ toast('이미 저장한 리포트예요.'); return; }
+      const ok = saveRecord({
+        type: 'deep',
+        topic: state.topic,
+        topicLabel: '3장 심화 리딩',
+        question: q,
+        cards: cards.map(function(x){ return { ko: x.ko, en: x.en, kw: x.kw }; }),
+        text: deepPlain(cards, q),
+        cat: c.cat,
+        at: Date.now()
+      });
+      if (ok){
+        deep.saved = true;
+        saveBtn.disabled = true;
+        saveBtn.textContent = '✓ 리포트 저장됨';
+        toast('리포트를 내 기록에 담았어요 🐾');
+      } else {
+        toast('저장 공간이 부족해 저장하지 못했어요.');
+      }
+    });
+
+    const copyBtn = $('#copy-deep');
+    if (copyBtn) copyBtn.addEventListener('click', function(){
+      copyText(deepPlain(cards, q));
+    });
+  }
+
+  function renderDeep(){
+    renderSlots();
+    renderDeepOne();
+    renderFull();
+    if (deepLockEl) deepLockEl.hidden = deep.unlocked;
+    if (testbar) testbar.hidden = !deep.unlocked;
+    if (unlockBtn){
+      unlockBtn.classList.toggle('on', deep.unlocked);
+      unlockBtn.textContent = deep.unlocked ? '🔒 미리보기 끄고 다시 잠그기' : '🔓 미리보기(테스트용 잠금 해제)';
+    }
+  }
+
+  function drawFirst(){
+    deep.cards = [TAROT[Math.floor(Math.random() * TAROT.length)]];
+    deep.saved = false;
+    renderDeep();
+    toast('첫 장을 펼쳤어요. 아래에서 이어서 볼게요 🐾');
+  }
+
+  function resetDeep(){
+    deep.cards = [];
+    deep.saved = false;
+    worryEl.value = '';
+    worryCount.textContent = '0/80';
+    renderDeep();
+    toast('처음부터 다시 볼게요.');
+  }
+
+  function deepPlain(cards, q){
+    const a = cards[0], b = cards[1], c = cards[2];
+    const t = topicOf(state.topic);
+    return '🔮 3장 심화 리딩\n' +
+      (q ? '고민: ' + q + '\n' : '') +
+      '주제: ' + t.label + '\n\n' +
+      '1 · 지나온 흐름 — ' + a.ko + ' (' + a.kw + ')\n' + a.general + '\n\n' +
+      '2 · ' + pos2Label() + ' — ' + b.ko + ' (' + b.kw + ')\n' + b[t.id] + '\n\n' +
+      '3 · 현실 조언 — ' + c.ko + ' (' + c.kw + ')\n' + c.advice + '\n\n' +
+      '한 줄 정리: ' + a.kw + ' → ' + b.kw + ' → ' + c.kw + '\n' +
+      '🐱 냥이의 한마디: ' + c.cat + '\n' +
+      '— 오늘의 냥타로';
+  }
+
+  function applyUnlock(on, silent){
+    deep.unlocked = !!on;
+    try {
+      if (on) sessionStorage.setItem(NS + UNLOCK_KEY, '1');
+      else sessionStorage.removeItem(NS + UNLOCK_KEY);
+    } catch(e){}
+    if (on){
+      if (!deep.cards[0]) deep.cards = [TAROT[Math.floor(Math.random() * TAROT.length)]];
+      ensureCards();
+    }
+    renderDeep();
+    if (!silent) toast(on ? '테스트용으로 3장 전체를 열었어요 🔓' : '다시 잠갔어요 🔒');
+  }
+
+  function initUnlock(){
+    try { deep.unlocked = sessionStorage.getItem(NS + UNLOCK_KEY) === '1'; } catch(e){ deep.unlocked = false; }
+    if (deep.unlocked){
+      if (!deep.cards[0]) deep.cards = [TAROT[Math.floor(Math.random() * TAROT.length)]];
+      ensureCards();
+    }
+    if (unlockBtn) unlockBtn.addEventListener('click', function(){ applyUnlock(!deep.unlocked); });
+    if (testbarOff) testbarOff.addEventListener('click', function(){ applyUnlock(false); });
+  }
+
+  /* ---------- 유입 경로 ---------- */
+  const SOURCE_LABELS = {
+    youtube_shorts: "유튜브 '오늘의 냥모먼트'",
+    youtube: '유튜브',
+    instagram: '인스타그램',
+    threads: '스레드',
+    tiktok: '틱톡',
+    blog: '블로그',
+    naver: '네이버',
+    kakao: '카카오톡',
+    openchat: '오픈채팅'
+  };
+
+  function paramSource(){
+    const read = function(qs){ try { return new URLSearchParams(qs || '').get('source'); } catch(e){ return null; } };
+    let v = read(window.location.search);
+    if (!v && window.location.hash){
+      const i = window.location.hash.indexOf('?');
+      if (i > -1) v = read(window.location.hash.slice(i + 1));
+    }
+    if (!v) return '';
+    return String(v).trim().toLowerCase().replace(/[^a-z0-9_\-.]/g, '').slice(0, 40);
+  }
+
+  function initSource(){
+    const src = paramSource();
+    state.src = src;
+    if (!src) return;
+    const el = $('#source');
+    if (!el) return;
+    const label = SOURCE_LABELS[src] || src;
+    el.innerHTML = '<span class="em" aria-hidden="true">🐾</span>' +
+      '<span><b>' + esc(label) + '</b>에서 오셨군요! 무료 1장 리딩을 시작해 보세요</span>';
+    el.classList.add('on');
+  }
+
+  /* ---------- 신청 모달 ---------- */
+  function orderSummaryText(){
+    const q = (worryEl.value || '').trim();
+    const t = topicOf(state.topic);
+    const lines = ['🐱 3장 심화 리딩 신청'];
+    lines.push('· 주제: ' + t.label);
+    lines.push('· 고민: ' + (q || '아직 적지 않았어요'));
+    lines.push(deep.cards[0]
+      ? '· 첫 장(지나온 흐름): ' + deep.cards[0].ko + ' (' + deep.cards[0].kw + ')'
+      : '· 첫 장: 아직 뽑지 않았어요');
+    if (deep.unlocked && deep.cards.length > 2){
+      lines.push('· 세 장: ' + deep.cards.map(function(c){ return c.ko; }).join(' → '));
+    }
+    if (state.src) lines.push('· 유입: ' + state.src);
+    lines.push('· 신청가: ' + won(CONFIG.PRICE) + ' (오픈 특가)');
+    lines.push('— 오늘의 냥타로');
+    return lines.join('\n');
+  }
+
+  function syncOrder(){
+    orderSummary.value = orderSummaryText();
+    if (CONFIG.PAYMENT_URL){
+      payLink.href = CONFIG.PAYMENT_URL;
+      payLink.hidden = false;
+      paySlotText.textContent = '아래 버튼으로 결제·신청 페이지를 열 수 있어요. 결제 후 요약을 함께 보내 주세요.';
+    } else {
+      payLink.hidden = true;
+      paySlotText.textContent = '결제는 채널에서 안내드려요. 아래에 연락처를 남기면 순서대로 안내드릴게요.';
+    }
+  }
+
+  function loadPre(){
+    const nick = store.get(PRE.nick) || '';
+    const contact = store.get(PRE.contact) || '';
+    if (nick && contact){
+      $('#pre-done-name').textContent = nick;
+      $('#pre-done-contact').textContent = contact;
+      preForm.hidden = true;
+      preDone.hidden = false;
+    } else {
+      preForm.hidden = false;
+      preDone.hidden = true;
+      if (!nickEl.value) nickEl.value = nick;
+      if (!contactEl.value) contactEl.value = contact;
+    }
+  }
+
+  function openOrder(){
+    syncOrder();
+    loadPre();
+    orderEl.classList.add('on');
+    orderEl.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    try { orderBox.focus({ preventScroll: true }); } catch(e){}
+  }
+
+  function closeOrder(){
+    orderEl.classList.remove('on');
+    orderEl.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  function syncPrices(){
+    $$('[data-price]').forEach(function(el){ el.textContent = won(CONFIG.PRICE); });
+    $$('[data-price-was]').forEach(function(el){ el.textContent = won(CONFIG.PRICE_WAS); });
+    const off = CONFIG.PRICE_WAS > 0 ? Math.round((1 - CONFIG.PRICE / CONFIG.PRICE_WAS) * 100) : 0;
+    $$('[data-off]').forEach(function(el){ el.textContent = '-' + off + '%'; });
+    const cta = $('#open-order');
+    if (cta) cta.textContent = '💳 심화 리딩 신청하기 (' + won(CONFIG.PRICE) + ')';
+  }
+
+  function initOrder(){
+    syncPrices();
+    if (!orderEl) return;
+    const cta = $('#open-order');
+    if (cta) cta.addEventListener('click', openOrder);
+    const closeBtn = $('#order-close');
+    if (closeBtn) closeBtn.addEventListener('click', closeOrder);
+    orderEl.addEventListener('click', function(e){ if (e.target === orderEl) closeOrder(); });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && orderEl.classList.contains('on')) closeOrder();
+    });
+
+    const copyBtn = $('#order-copy');
+    if (copyBtn) copyBtn.addEventListener('click', function(){
+      copyText(orderSummary.value);
+    });
+
+    const saveBtn = $('#pre-save');
+    if (saveBtn) saveBtn.addEventListener('click', function(){
+      const nick = nickEl.value.trim().slice(0, 20);
+      const contact = contactEl.value.trim().slice(0, 60);
+      const nickBad = !nick, contactBad = !contact;
+      $('#fld-nick').classList.toggle('bad', nickBad);
+      $('#fld-contact').classList.toggle('bad', contactBad);
+      if (nickBad || contactBad) return;
+      const ok = store.set(PRE.nick, nick) && store.set(PRE.contact, contact);
+      store.set(PRE.at, String(Date.now()));
+      store.set(PRE.summary, orderSummaryText());
+      if (!ok){ toast('저장 공간이 부족해 저장하지 못했어요.'); return; }
+      $('#pre-done-name').textContent = nick;
+      $('#pre-done-contact').textContent = contact;
+      preForm.hidden = true;
+      preDone.hidden = false;
+      toast('신청서를 앱에 저장했어요 🐾');
+    });
+
+    const editBtn = $('#pre-edit');
+    if (editBtn) editBtn.addEventListener('click', function(){
+      preDone.hidden = true;
+      preForm.hidden = false;
+      try { nickEl.focus(); } catch(e){}
+    });
+  }
+
+  /* ---------- 화면 연결 ---------- */
+  function jumpToDeep(cardName){
+    if (cardName) deep.ctx = cardName;
+    renderDeepTopic();
+    const sec = document.getElementById('three');
+    if (sec) sec.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  drawFirstBtn.addEventListener('click', drawFirst);
+  deepResetBtn.addEventListener('click', resetDeep);
+
+  worryEl.addEventListener('input', function(){
+    worryCount.textContent = worryEl.value.length + '/80';
+    if (orderEl && orderEl.classList.contains('on')) syncOrder();
+  });
+
+  if (deepTopicChange) deepTopicChange.addEventListener('click', function(){
+    const sec = document.getElementById('nyang');
+    if (sec) sec.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    toast('위에서 오늘의 주제를 골라 주세요 🐾');
+  });
+
+  document.addEventListener('click', function(e){
+    const t = e.target && e.target.closest ? e.target.closest('[data-bridge]') : null;
+    if (t) jumpToDeep(t.getAttribute('data-bridge'));
+  });
+
+  /* ---------- 기록 ---------- */
+  const recList = $('#rec-list');
+  const recCount = $('#rec-count');
+  let armedBtn = null;
+  let armTimer = null;
+
+  function saveRecord(rec){
+    const id = 'r' + rec.at.toString(36) + Math.random().toString(36).slice(2, 6);
+    const ok = store.set(RK + id, JSON.stringify(Object.assign({ id: id }, rec)));
+    if (ok) renderRecords();
+    return ok;
+  }
+
+  function loadRecords(){
+    const out = [];
+    store.keys().forEach(function(k){
+      if (k.indexOf(RK) !== 0) return;
+      try {
+        const r = JSON.parse(store.get(k));
+        if (r && r.at) out.push({ rec: r, key: k });
+      } catch(e){}
+    });
+    out.sort(function(x, y){ return y.rec.at - x.rec.at; });
+    return out;
+  }
+
+  function renderRecords(){
+    const rows = loadRecords();
+    recCount.innerHTML = rows.length
+      ? '저장한 리딩 <b>' + rows.length + '</b>개'
+      : '아직 저장한 리딩이 없어요';
+
+    if (!rows.length){
+      recList.innerHTML =
+        '<div class="empty">' + CAT_FACE +
+          '<p><b>아직 저장한 리딩이 없어요.</b><br>마음에 남는 리딩이 있으면 ‘내 기록에 저장’을 눌러 주세요.<br>이 기기에만 조용히 남아 있어요.</p>' +
+        '</div>';
+      return;
+    }
+
+    recList.innerHTML = rows.map(function(row){
+      const r = row.rec;
+      const multi = (r.type === 'three' || r.type === 'deep');
+      const names = multi
+        ? (r.cards || []).map(function(c){ return c.ko; }).join(' → ')
+        : (r.cards || []).map(function(c){ return c.ko + ' · ' + c.kw; }).join(' / ');
+      const tag = r.type === 'deep' ? '3장 심화 리딩' : (r.type === 'three' ? '3장 마음정리' : '1장 냥타로');
+      const sub = multi ? tag : (tag + ' · ' + (r.topicLabel || ''));
+      return '<article class="rec" data-key="' + esc(row.key) + '">' +
+        '<div class="meta"><span class="tag">' + esc(sub) + '</span><time>' + fmtWhen(new Date(r.at)) + '</time></div>' +
+        '<h3 class="rt">' + esc(names) + '</h3>' +
+        (r.question ? '<p class="rq">' + esc(r.question) + '</p>' : '') +
+        '<button class="del" type="button" data-del="' + esc(row.key) + '" aria-label="이 기록 삭제">' + DEL_LABEL + '</button>' +
+      '</article>';
+    }).join('');
+  }
+
+  function disarm(){
+    if (armedBtn){
+      armedBtn.classList.remove('armed');
+      armedBtn.innerHTML = DEL_LABEL;
+      armedBtn.setAttribute('aria-label','이 기록 삭제');
+    }
+    armedBtn = null;
+    clearTimeout(armTimer);
+  }
+
+  recList.addEventListener('click', function(e){
+    const btn = e.target.closest ? e.target.closest('[data-del]') : null;
+    if (!btn) return;
+    const key = btn.dataset.del;
+    if (!key) return;
+
+    if (btn.classList.contains('armed')){
+      store.del(key);
+      disarm();
+      renderRecords();
+      toast('기록을 지웠어요.');
+      return;
+    }
+
+    disarm();
+    armedBtn = btn;
+    btn.classList.add('armed');
+    btn.innerHTML = '<span>정말 삭제?</span>';
+    btn.setAttribute('aria-label','한 번 더 누르면 이 기록이 삭제돼요');
+    armTimer = setTimeout(disarm, 3500);
+  });
+
+  /* ---------- 이동 · 활성 표시 ---------- */
+  const goButtons = $$('[data-go]');
+  goButtons.forEach(function(b){
+    b.addEventListener('click', function(){
+      const target = document.getElementById(b.dataset.go);
+      if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+
+  function setActive(id){
+    goButtons.forEach(function(b){
+      b.classList.toggle('on', b.dataset.go === id);
+    });
+  }
+
+  if ('IntersectionObserver' in window){
+    const obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) setActive(en.target.id);
+      });
+    }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
+    ['nyang','three','records'].forEach(function(id){
+      const el = document.getElementById(id);
+      if (el) obs.observe(el);
+    });
+  }
+
+  const logo = $('.logo');
+  if (logo){
+    logo.addEventListener('click', function(e){
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      setActive('nyang');
+    });
+  }
+
+  /* ---------- 시작 ---------- */
+  const todayText = $('#today-text');
+  if (todayText) todayText.textContent = fmtLong(new Date());
+
+  dealSpread();
+  initSource();
+  initUnlock();
+  initOrder();
+  renderDeepTopic();
+  renderDeep();
+  renderRecords();
+})();
+</script>
+</body>
+</html>

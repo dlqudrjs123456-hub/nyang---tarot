@@ -1,11 +1,12 @@
-# 배포 정보 (2026-12-06)
+# 배포 정보 (2026-12-07 갱신)
 
 - 저장소: https://github.com/dlqudrjs123456-hub/nyang---tarot (public, main)
 - 공개 주소: https://dlqudrjs123456-hub.github.io/nyang---tarot/
 - 유튜브 유입용: https://dlqudrjs123456-hub.github.io/nyang---tarot/?source=youtube_shorts
 - 공유 링크 유입: https://dlqudrjs123456-hub.github.io/nyang---tarot/?source=share
 - Pages 설정: Source = Deploy from a branch, Branch = main, Path = / (root), HTTPS 강제 켜짐
-- 배포 파일: `index.html`, `cat-avatar.png` (외부 CDN 참조 0개)
+- 배포 파일: `index.html`, `cat-avatar.png`
+- 외부 요청: 구글 애드센스 스크립트 1개(아래 참고). GA4는 ID를 넣을 때만 붙습니다.
 
 ## 주의
 - 저장소 이름이 `nyang---tarot`(하이픈 3개)입니다. Pickle의 GitHub 앱에는 저장소 이름 변경 권한이 없어
@@ -15,22 +16,32 @@
 - Pickle의 GitHub 앱 권한: contents/issues/pull_requests/actions write. 저장소 생성·이름 변경·Pages 설정은 불가(403).
   따라서 새 저장소 생성, Pages 켜기, 워크플로 파일 push(.github/workflows)는 사용자만 할 수 있습니다.
 
-## 즉시 결제·열람 (2026-12-06 변경)
-- 3장 심화 리딩 모달은 이제 **신청서(닉네임·연락처) 없이** 결제/코드로 바로 열립니다.
-  - `CONFIG.PAYMENT_URL`에 결제 링크(PG·토스·카카오페이 등)를 넣으면 `💳 3,900원 결제하고 바로 열기` 버튼이 그 주소로 열립니다.
-  - 비어 있으면 모달 안에 “PG 연결 준비 중” 안내가 뜨고, 아래 **열람 코드** 입력이 강조됩니다.
-  - 결제 후 돌아온 주소에 `?paid=1`(또는 `true`/`yes`)이 붙으면 자동으로 열리고, 파라미터는 주소에서 지워집니다.
-- 열람 코드: `CONFIG.UNLOCK_CODES` (기본 `['NYANG3900', 'NYANG777']`, 대소문자·공백·하이픈 무시).
-- 열린 상태는 세션 단위로 유지됩니다: `sessionStorage`의 `nyangtarot.v1.paid.unlock`(결제·코드),
-  푸터 `🔓 미리보기`는 `nyangtarot.v1.test.unlock`으로 따로 저장돼 서로 영향을 주지 않습니다.
+## 3장 심화 리딩 = 전면 무료 (2026-12-07 변경)
+- 결제·열람 코드·잠금 UI를 모두 걷어냈습니다. `3,900원 결제` 버튼, 열람 코드(`NYANG3900` 등),
+  푸터의 테스트용 잠금 해제, 결제 모달이 페이지에서 사라졌습니다.
+- `🐾 세 장 무료로 뽑기` 한 번이면 1·2·3장이 모두 열리고, 바로 아래에 3장 리포트가 나옵니다.
+- 남은 수익 구조는 **애드센스 + 쿠팡 파트너스**입니다.
+
+## 애드센스
+- `<head>`의 `<title>` 바로 뒤에 두 줄이 들어 있습니다.
+  - `<meta name="google-adsense-account" content="ca-pub-6994157936075128">`
+  - `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6994157936075128" crossorigin="anonymous"></script>`
+- 애드센스 사이트 승인·광고 단위 설정은 애드센스 계정에서 사용자가 직접 해야 합니다.
+  (스크립트만 넣으면 자동 광고가 켜져 있는 계정에서는 바로 노출됩니다.)
+- Pickle 미니앱 화면은 네트워크가 막혀 있어 이 스크립트는 앱 안에서 로드되지 않습니다. 웹페이지만 해당됩니다.
+
+## 쿠팡 파트너스 추천템
+- 3장 리포트 아래 `🐾 오늘의 냥집사 추천템` 3칸: `CONFIG.COUPANG_LINKS`의 `treat`(츄르·동결건조),
+  `toy`(낚시대 장난감), `bed`(숨숨집)에 파트너스 단축 링크를 넣으면 그 칸이 새 창 링크로 바뀝니다.
+- 비어 있는 칸은 `🕐` 아이콘과 "지금 준비 중이에요" 토스트로 안내합니다.
+- 하단에 쿠팡 파트너스 대가성 문구가 고정으로 들어 있습니다:
+  "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 
 ## 측정 (GA4 · 로컬 통계)
-- `index.html`의 `CONFIG.GA_MEASUREMENT_ID`가 비어 있으면 외부 요청이 전혀 없습니다.
+- `index.html`의 `CONFIG.GA_MEASUREMENT_ID`가 비어 있으면 GA4 요청은 없습니다.
   GA4 측정 ID(`G-XXXXXXXXXX`)를 넣으면 그때만 gtag 스크립트를 불러옵니다.
-- 퍼널 이벤트: `page_view` · `card_drawn` · `result_shared` · `deep_reading_clicked` ·
-  `payment_modal_opened` · `payment_clicked` · `reading_unlocked` · `code_rejected`
-- 로컬 집계는 `localStorage`의 `nyangtarot.v1.stats.*`에 쌓이고,
-  푸터의 `🔓 미리보기(테스트용 잠금 해제)`를 켜면 푸터에 오늘/누적 숫자가 보입니다.
+- 퍼널 이벤트: `page_view` · `card_drawn` · `result_shared` · `deep_reading_clicked` · `deep_drawn`
+- 로컬 집계는 `localStorage`의 `nyangtarot.v1.stats.*`에 쌓입니다(화면에는 표시하지 않음).
 - 1장 결과의 `📤 결과 공유하기`는 `navigator.share`가 없거나 실패하면 페이지 안 복사 시트로 대체됩니다.
 
 ## 사이트 내용 수정 시

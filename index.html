@@ -648,6 +648,47 @@
     .bridge{background:radial-gradient(140% 120% at 100% 0%, rgba(180,156,230,.16), transparent 62%), var(--cream)}
   }
 
+  /* ---------- 사주팔자 무료 보기 CTA ---------- */
+  .saju{
+    position:relative;display:block;margin-top:16px;padding:17px 16px 16px;border-radius:20px;
+    text-decoration:none;color:var(--ink);overflow:hidden;
+    background:
+      radial-gradient(130% 110% at 0% 0%, rgba(243,200,160,.34), transparent 60%),
+      radial-gradient(140% 120% at 100% 100%, rgba(123,91,181,.18), transparent 62%),
+      var(--card);
+    border:1px solid rgba(123,91,181,.26);
+    box-shadow:var(--shadow-sm);
+    transition:transform .18s,box-shadow .18s,border-color .18s;
+  }
+  .saju:hover{transform:translateY(-1px);box-shadow:var(--shadow);border-color:var(--accent)}
+  .saju:active{transform:scale(.995)}
+  .saju-top{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+  .saju-badge{
+    display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;
+    background:var(--accent);color:var(--card);
+    font-size:10.5px;font-weight:800;letter-spacing:.06em;
+  }
+  .saju-free{font-size:10.5px;font-weight:800;color:var(--accent-ink);letter-spacing:.06em}
+  .saju h3{
+    font-family:var(--f-display);font-size:16.5px;line-height:1.45;font-weight:600;
+    letter-spacing:-.025em;word-break:keep-all;margin-bottom:6px;
+  }
+  .saju h3 b{color:var(--accent-ink);font-weight:700}
+  .saju p{font-size:12.5px;line-height:1.65;color:var(--muted);letter-spacing:-.012em;word-break:keep-all}
+  .saju-cta{
+    display:flex;align-items:center;justify-content:center;gap:7px;width:100%;
+    margin-top:12px;padding:12px 14px;border-radius:14px;
+    background:var(--ink);color:var(--bg);
+    font-size:14px;font-weight:800;letter-spacing:-.02em;
+    box-shadow:0 10px 22px rgba(36,34,56,.18);
+  }
+  .saju-cta span{flex:1 1 auto;text-align:center}
+  .saju-cta .ar{flex:0 0 auto;font-weight:700;opacity:.85}
+  .saju-foot{margin-top:7px !important;text-align:center;font-size:11px !important;opacity:.85}
+  @media (prefers-color-scheme: dark){
+    .saju{background:radial-gradient(130% 110% at 0% 0%, rgba(177,133,107,.24), transparent 60%), radial-gradient(140% 120% at 100% 100%, rgba(180,156,230,.2), transparent 62%), var(--card)}
+  }
+
   /* ---------- 3장 심화 리딩 ---------- */
   .deep-topic{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;min-width:0}
   .deep-topic .tp{
@@ -951,7 +992,23 @@
               <p class="picks-sub">리딩 보고 난 뒤, 냥이랑 같이 쓰기 좋은 것만 골랐어요.</p>
             </div>
           </div>
-          <div class="picks-grid" id="picks-grid"></div>
+          <div class="picks-grid" id="picks-grid">
+            <a class="pick" href="https://link.coupang.com/a/jgEbNoZRxA" target="_blank" rel="sponsored nofollow noopener">
+              <span class="em" aria-hidden="true">🐟</span>
+              <span class="tx"><b>츄르·동결건조 간식</b><span>냥이가 오늘도 좋아할 한 입</span></span>
+              <span class="go" aria-hidden="true">↗</span>
+            </a>
+            <a class="pick" href="https://link.coupang.com/a/jgEdvGDGbk" target="_blank" rel="sponsored nofollow noopener">
+              <span class="em" aria-hidden="true">🪶</span>
+              <span class="tx"><b>낚시대 장난감</b><span>같이 놀아 주는 10분</span></span>
+              <span class="go" aria-hidden="true">↗</span>
+            </a>
+            <a class="pick" href="https://link.coupang.com/a/jgEfjy9jLU" target="_blank" rel="sponsored nofollow noopener">
+              <span class="em" aria-hidden="true">🛏️</span>
+              <span class="tx"><b>냥이 숨숨집</b><span>포근한 낮잠 자리</span></span>
+              <span class="go" aria-hidden="true">↗</span>
+            </a>
+          </div>
           <p class="picks-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
         </div>
       </div>
@@ -978,6 +1035,7 @@
   <div class="wrap">
     <p class="brand">오늘의 냥모먼트 · <span>마음정리 타로</span></p>
     <p class="tiny">타로는 재미와 마음 정리를 위한 리딩이에요. 중요한 결정은 언제나 스스로의 판단으로.</p>
+    <p class="tiny"><a href="https://dlqudrjs123456-hub.github.io/saju/" data-saju="footer">🔮 2026년 무료 사주팔자·만세력 보러 가기 →</a></p>
   </div>
 </footer>
 
@@ -1469,6 +1527,7 @@ const TAROT = [
           '<button class="btn btn-ghost btn-sm" id="copy-one" type="button">결과 복사하기</button>' +
           '<button class="btn btn-ghost btn-sm" id="again-one" type="button">다른 카드 뽑기</button>' +
         '</div>' +
+        sajuCTAHTML('one') +
       '</div>';
     oneReveal.classList.add('show');
 
@@ -1560,6 +1619,21 @@ const TAROT = [
       } catch(e){}
     }
     fallback();
+  }
+
+  const SAJU_URL = 'https://dlqudrjs123456-hub.github.io/saju/';
+
+  function sajuCTAHTML(from){
+    return '<a class="saju" href="' + SAJU_URL + '" data-saju="' + from + '" rel="noopener">' +
+      '<div class="saju-top">' +
+        '<span class="saju-badge">🔮 사주팔자</span>' +
+        '<span class="saju-free"> 생년월일시로 보는 만세력 · 무료</span>' +
+      '</div>' +
+      '<h3>오늘 카드가 짚어 준 마음, <b>타고난 사주</b>로 한 번 더 볼까요?</h3>' +
+      '<p>생년월일시만 넣으면 <b>2026년 신년운·재물운·직업운</b>과 오행 균형을 바로 풀이해 드려요. 가입 없이 무료예요.</p>' +
+      '<span class="saju-cta">🔮 내 2026년 사주팔자도 무료로 보기 <span class="ar" aria-hidden="true">→</span></span>' +
+      '<p class="saju-foot">사주팔자 만세력 · 오행 · 재물운 · 무료</p>' +
+    '</a>';
   }
 
   function bridgeHTML(card, t){
@@ -1710,7 +1784,8 @@ const TAROT = [
       '<div class="r-actions">' +
         '<button class="btn btn-primary btn-sm" id="save-deep" type="button">💾 리포트 저장</button>' +
         '<button class="btn btn-ghost btn-sm" id="copy-deep" type="button">리포트 복사하기</button>' +
-      '</div>';
+      '</div>' +
+      sajuCTAHTML('deep');
 
     const saveBtn = $('#save-deep');
     if (saveBtn) saveBtn.addEventListener('click', function(){
@@ -1840,18 +1915,6 @@ const TAROT = [
     if (!picksEl) return;
     if (deep.cards.length < 3){ picksEl.hidden = true; return; }
     picksEl.hidden = false;
-    if (!picksGrid) return;
-    picksGrid.innerHTML = PICKS.map(function(p){
-      const url = pickUrl(p.key);
-      const inner =
-        '<span class="em" aria-hidden="true">' + p.emoji + '</span>' +
-        '<span class="tx"><b>' + esc(p.name) + '</b><span>' + esc(p.desc) + '</span></span>' +
-        '<span class="go" aria-hidden="true">' + (url ? '↗' : '🕐') + '</span>';
-      if (url){
-        return '<a class="pick" href="' + esc(url) + '" target="_blank" rel="sponsored nofollow noopener">' + inner + '</a>';
-      }
-      return '<button class="pick" type="button" data-pick="' + esc(p.key) + '" aria-label="' + esc(p.name) + ' 준비 중">' + inner + '</button>';
-    }).join('');
   }
 
   if (picksGrid){
@@ -1897,6 +1960,11 @@ const TAROT = [
   document.addEventListener('click', function(e){
     const a = e.target && e.target.closest ? e.target.closest('a[href="#three"]') : null;
     if (a) stats.track('deep_reading_clicked', { from: 'hero' });
+  });
+
+  document.addEventListener('click', function(e){
+    const a = e.target && e.target.closest ? e.target.closest('a[data-saju]') : null;
+    if (a) stats.track('saju_clicked', { from: a.getAttribute('data-saju') });
   });
 
   /* ---------- 기록 ---------- */

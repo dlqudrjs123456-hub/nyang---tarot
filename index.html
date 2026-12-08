@@ -676,14 +676,12 @@
   .saju h3 b{color:var(--accent-ink);font-weight:700}
   .saju p{font-size:12.5px;line-height:1.65;color:var(--muted);letter-spacing:-.012em;word-break:keep-all}
   .saju-cta{
-    display:flex;align-items:center;justify-content:center;gap:7px;width:100%;
+    display:block;width:100%;
     margin-top:12px;padding:12px 14px;border-radius:14px;
     background:var(--ink);color:var(--bg);
-    font-size:14px;font-weight:800;letter-spacing:-.02em;
+    font-size:14px;font-weight:800;letter-spacing:-.02em;text-align:center;
     box-shadow:0 10px 22px rgba(36,34,56,.18);
   }
-  .saju-cta span{flex:1 1 auto;text-align:center}
-  .saju-cta .ar{flex:0 0 auto;font-weight:700;opacity:.85}
   .saju-foot{margin-top:7px !important;text-align:center;font-size:11px !important;opacity:.85}
   @media (prefers-color-scheme: dark){
     .saju{background:radial-gradient(130% 110% at 0% 0%, rgba(177,133,107,.24), transparent 60%), radial-gradient(140% 120% at 100% 100%, rgba(180,156,230,.2), transparent 62%), var(--card)}
@@ -1631,7 +1629,7 @@ const TAROT = [
       '</div>' +
       '<h3>오늘 카드가 짚어 준 마음, <b>타고난 사주</b>로 한 번 더 볼까요?</h3>' +
       '<p>생년월일시만 넣으면 <b>2026년 신년운·재물운·직업운</b>과 오행 균형을 바로 풀이해 드려요. 가입 없이 무료예요.</p>' +
-      '<span class="saju-cta">🔮 내 2026년 사주팔자도 무료로 보기 <span class="ar" aria-hidden="true">→</span></span>' +
+      '<span class="saju-cta">🔮 내 2026년 사주팔자도 무료로 보기 →</span>' +
       '<p class="saju-foot">사주팔자 만세력 · 오행 · 재물운 · 무료</p>' +
     '</a>';
   }
